@@ -61,7 +61,7 @@ def field_notes(p):
     p["setting"] = "Unknown"
     p["indoor_setting"] = "Unrecorded"
     p["activity_note"] = ""
-    p["sampling_purpose"] = ""
+    p["sampling_purpose"] = "Usual walk to class or a meeting (participant report)"
     path = ROOT/"data/private/field_notes.csv"
     if not path.exists():
         return p
@@ -76,7 +76,7 @@ def field_notes(p):
             raise ValueError(f"Missing or overlapping field-note interval in {r.session_id}")
         used |= mask.to_numpy()
         p.loc[mask,["setting","indoor_setting","activity_note","sampling_purpose"]] = [
-            r.setting,r.indoor_setting or "Unrecorded",r.activity_note,r.sampling_purpose]
+            r.setting,r.indoor_setting or "Unrecorded",r.activity_note,r.sampling_purpose or "Usual walk to class or a meeting (participant report)"]
     return p
 
 

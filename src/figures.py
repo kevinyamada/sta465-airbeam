@@ -62,7 +62,14 @@ def routes(p,s,paths):
         ax.scatter(*xy(m.lon,m.lat),c=m.pm,cmap=CM,norm=norm,s=8,edgecolors="none",zorder=2)
         ax.scatter(*xy(g.lon.iloc[0],g.lat.iloc[0]),s=21,facecolors="none",edgecolors="#173e53",linewidths=1.2,zorder=4)
         ax.scatter(*xy(g.lon.iloc[-1],g.lat.iloc[-1]),s=18,marker="x",c="#173e53",lw=1,zorder=4)
+        if r.session in ("S8","S9"):
+            stop=g.iloc[-1] if r.session=="S8" else g.iloc[0]
+            ax.annotate("Robarts stop",xy(stop.lon,stop.lat),xytext=(-10,-12),textcoords="offset points",
+                        fontsize=6,color=INK,ha="center",arrowprops=dict(arrowstyle="-",lw=.55,color=INK),
+                        bbox=dict(facecolor="white",alpha=.85,edgecolor="none",pad=.5))
         ax.set_title(f"{r.session}  ·  Oct {int(r.date[-2:])}, {r.start[:5]}",loc="left",fontweight="bold",fontsize=8,pad=2)
+    axs[0,0].annotate("N",xy=(.93,.94),xytext=(.93,.70),xycoords="axes fraction",ha="center",
+                       va="center",fontsize=7,arrowprops=dict(arrowstyle="-|>",color=INK,lw=.8))
     scale(axs[0,0])
     cb=fig.colorbar(plt.cm.ScalarMappable(norm=norm,cmap=CM),ax=axs,location="bottom",shrink=.62,aspect=50,pad=.025)
     cb.set_ticks([0,5,10,15],labels=["0","5","10","15+"]);cb.set_label("10-second mean PM2.5 (µg/m³)")

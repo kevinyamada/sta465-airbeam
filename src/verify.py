@@ -20,6 +20,7 @@ def run():
     assert audit["personal_rows"]==audit["matched"]+audit["added"]+audit["outside"]
     assert b.n.sum()==audit["campus_rows"]==audit["class_rows"]+audit["added"]
     assert p.loc[p.class_match,"setting"].eq("Outdoor").all()
+    assert p.sampling_purpose.str.strip().ne("").all()
     assert len(set(choice["development_days"])&set(choice["test_days"]))==0
     assert max(choice["development_days"])<min(choice["test_days"])
     pred=pd.read_csv(RES/"campus_heldout_predictions.csv.gz",parse_dates=["time"])

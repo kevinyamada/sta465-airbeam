@@ -66,11 +66,12 @@ def build():
     intro+=f"""<p class="small">All concentrations and differences are in µg/m³. Gap is AirBeam minus station. Peaks are single readings. Each second receives one vote in the overall mean. Giving each session one vote changes the average gap to {u['equal_session_gap']:+.2f} µg/m³.</p>"""
     pages.append(page(1,"Personal exposure and campus prediction","Air quality along campus routes",intro))
 
-    locations=f"""<p class="deck">The October export covers three days and {u['session_minutes']:.0f} elapsed minutes of sampling. The routes provide repeated observations of ordinary campus movement at different times of day.</p>"""
-    locations+=fig("nine_routes","Figure 2. Each map has the same extent, with north up. Dots are 10-second average locations and concentrations. An open circle marks the start and a cross marks the end. Colours saturate at 15 µg/m³. Grey lines are City of Toronto streets.",5.32)
-    locations+="""<h3>What the routes represent</h3>
-    <p>October 5 contains two afternoon routes (S1–S2). October 7 spans five trips from morning to late afternoon (S3–S7). S3 carries the title “Oct6 class”, but its timestamp places it on October 7 in Toronto. S8 and S9 were recorded on October 10 and both refer to Robarts in their original titles. They give a same-day comparison on a similar corridor.</p>
-    <p>These dates repeatedly sample travel through campus. They leave overnight exposure, time between recordings, and most indoor environments unobserved. The concentration average describes the recorded trips.</p>"""
+    locations=f"""<p class="deck">The October export covers three days and {u['session_minutes']:.0f} elapsed minutes of sampling. Kevin recorded his usual walks to class and meetings. His schedule determined where and when he sampled, giving repeated trips through campus at different times of day.</p>"""
+    locations+=fig("nine_routes","Figure 2. Each map has the same extent, with north up. Dots are 10-second average locations and concentrations. An open circle marks the start and a cross marks the end. Colours saturate at 15 µg/m³. Grey lines are City of Toronto streets.",5.10)
+    locations+="""<p class="small">The original title for S3 is “Oct6 class”. Its timestamp places it on October 7 in Toronto. S8 and S9 both name Robarts, and their GPS tracks show the same stop.</p>
+    <h3>What each session contributes to the comparison</h3>
+    <p><b>October 5.</b> S1 gives an early-afternoon outdoor reference. S2 extends the comparison later in the day and farther east. <b>October 7.</b> S3 captures the early class trip. S4 crosses the north side of campus. S5 and S6 cover a similar diagonal in opposite directions, allowing a morning–midday comparison. S7 extends the window to the late-afternoon return corridor.</p>
+    <p><b>October 10.</b> S8 measures the trip toward Robarts. S9 starts at the earlier endpoint and travels back along a similar route. Their means differ by 0.60 µg/m³, with both trips matched to a station value of 3. These comparisons describe the recorded itinerary. Nighttime, indoor routines and time between trips fall outside the observed sample.</p>"""
     pages.append(page(2,"Aim 1 · Sampling design","Where the recordings took place",locations))
 
     peaks=f"""<p class="deck">October 7 had the highest daily mean, 6.13 µg/m³. The October 5 and 10 means were 2.35 and 2.82. The station also read higher on October 7.</p>"""
@@ -126,7 +127,7 @@ def build():
     <p>The class repository contained <code>train.csv</code> at the reviewed revision. No instructor target coordinates were visible in the course module, announcements or assignment list. The evaluation above uses held-out class observations. Official predictions require the instructor’s rows.</p>
     <h3>Data, methods and reproducibility</h3>
     <ol>
-      <li>Kevin Yamada. AirCasting PM2.5 export, October 5–10, 2026. Nine session IDs, UTC timestamps and GPS coordinates. Participant confirmation covers outdoor sampling on campus.</li>
+      <li>Kevin Yamada. AirCasting PM2.5 export, October 5–10, 2026. Nine session IDs, UTC timestamps and GPS coordinates. Kevin confirmed that the on-campus segments were outdoors and that the routes were his usual walks to class and meetings.</li>
       <li>Y. Junglee and the STA465 class. <a href="https://github.com/yovnajunglee/AirBeam-Fall2026/tree/34e94bccb4e63eb50567c7e613aaac7b532b0e11">Fall 2026 campus training data, pinned revision</a>.</li>
       <li>Ontario Ministry of the Environment, Conservation and Parks. <a href="https://www.airqualityontario.com/history/station.php?stationid=31130">Toronto Downtown monitoring station, 55 John St.</a> Hourly PM2.5 tables use local clock labels. Recent data are provisional.</li>
       <li>City of Toronto Open Data. <a href="https://open.toronto.ca/dataset/toronto-centreline-tcl/">Toronto Centreline</a> and <a href="https://open.toronto.ca/dataset/topographic-mapping-building-outlines/">Topographic Mapping – Building Outlines</a>. WGS84 extracts clipped to the study neighbourhood.</li>
