@@ -1,0 +1,21 @@
+@page {size:Letter;margin:0}
+*{box-sizing:border-box}html,body{margin:0;background:#e9eef0}
+body{font-family:"Segoe UI",Arial,sans-serif;color:#182f3b;font-size:10.25pt;line-height:1.35}
+.sheet{width:8.5in;height:11in;background:white;position:relative;margin:14px auto;padding:.45in .61in .57in;break-after:page;page-break-after:always}
+.sheet:last-child{break-after:auto;page-break-after:auto}
+.top{font-size:8pt;color:#387774;letter-spacing:.045em;font-weight:650;border-bottom:1px solid #b6cdcb;padding-bottom:7px;margin-bottom:13px;display:flex;justify-content:space-between}
+h1,h2{font-family:Georgia,"Times New Roman",serif;color:#132f40;font-weight:500;letter-spacing:-.033em;line-height:1.08;margin:0 0 8px}
+h1{font-size:34pt}h2{font-size:27pt}h3{color:#184e54;font-size:12.2pt;margin:13px 0 4px;line-height:1.2}p{margin:5px 0 8px}
+.deck{font-size:12.4pt;color:#405965;line-height:1.32;margin:7px 0 11px}
+.metrics{display:flex;gap:18px;margin:11px 0 13px}.metric{flex:1;border-top:2px solid #76a6a1;padding-top:3px}.metric strong{font:25pt Georgia;color:#0d655f}.metric span{display:block;font-size:8.5pt;color:#425c69}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:9pt;margin:5px 0 7px}
+td,th{text-align:right;padding:4px 5px;border-bottom:1px solid #dfE7e8;vertical-align:top}
+td:first-child,th:first-child{text-align:left}th{background:#ecf4f3;font-weight:600;color:#234e53}
+.left td,.left th{text-align:left}.tight td,.tight th{padding:3px 4px}
+figure{margin:8px 0 11px}figure img{width:100%;display:block;object-fit:contain}figcaption,.small{font-size:8.5pt;line-height:1.28;color:#45606b;margin-top:5px}
+.note{padding:8px 11px;background:#edf5f4;border-left:3px solid #528c86;margin:9px 0}
+.foot{position:absolute;bottom:.28in;left:.61in;right:.61in;border-top:1px solid #ccdbdb;padding-top:5px;display:flex;justify-content:space-between;font-size:8pt;color:#58717c}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+ul,ol{padding-left:20px;margin:5px 0 9px}li{margin:4px 0}
+a{color:#156b70;text-decoration:underline}code{font-family:Consolas,monospace;font-size:8.6pt;overflow-wrap:anywhere}
+@media print{html,body{background:white}.sheet{margin:0}}

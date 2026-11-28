@@ -1,0 +1,12 @@
+numpy==2.4.6
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+shapely==2.2.0
+requests==2.32.4
+beautifulsoup4==4.15.0
+pypdf==6.21.4
+tzdata==2026.5
+geopandas==1.2.0
+pyogrio==0.13.0

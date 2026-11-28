@@ -1,0 +1,36 @@
+{
+  "class_rows": 256727,
+  "class_dates": 28,
+  "class_missing": {
+    "pm1": 11686,
+    "pm2_5": 0,
+    "pm10": 240193,
+    "temperature_f": 240193,
+    "humidity_pct": 240193,
+    "indoor": 176747,
+    "lon": 0,
+    "lat": 0,
+    "timestamp": 0
+  },
+  "class_indoor": 40207,
+  "class_outdoor": 39773,
+  "source_commit": "34e94bccb4e63eb50567c7e613aaac7b532b0e11",
+  "class_sha256": "dac49968d0b7fc6540d8f6a919adb27dfe78b541197bb1a6343f3a5de68cfe27",
+  "personal_sha256": "0ac1dd1d4f1523c846e8365da5b58278dcd4649867e1ee3862fd37c16a844c15",
+  "personal_rows": 13540,
+  "matched": 11686,
+  "matched_with_class_label": 0,
+  "added": 7,
+  "outside": 1847,
+  "campus_rows": 256734,
+  "exact_class_duplicate": 0,
+  "known_personal": 11686,
+  "campus_bins": 16068,
+  "personal_bins": 596,
+  "extent": [
+    -79.40435877,
+    43.657375421,
+    -79.38507901,
+    43.669967948
+  ]
+}
