@@ -17,8 +17,9 @@ if __name__=="__main__":
     from figures import run as figures
     from report import build,pdf
     from verify import run as verify
+    from package_submission import run as package
     print("Starting AirBeam analysis",flush=True)
-    prepare();analyse();diagnose();figures();pdf(build());verify()
+    prepare();analyse();diagnose();figures();pdf(build());verify();package()
     save_json(WORK/"last_run.json",dict(completed_utc=datetime.now(timezone.utc).isoformat(),
              terminal=os.environ.get("TERM_PROGRAM",""),pid=os.getpid(),
              vscode_terminal=bool(os.environ.get("TERM_PROGRAM")=="vscode" or os.environ.get("VSCODE_SHELL_INTEGRATION")),

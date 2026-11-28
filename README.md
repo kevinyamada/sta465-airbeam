@@ -2,7 +2,7 @@
 
 Kevin Yamada · STA465 Spatial Data Analysis · Fall 2026
 
-[Read the seven-page report](report/AirBeam_Report.pdf) · [Personal fitted model](models/personal.json) · [Campus fitted model](models/campus.json) · [Session results](results/sessions.csv)
+[Read the seven-page report](report/AirBeam_Report.pdf) · [Download the writeup and runnable models](submission/AirBeam_submission.zip) · [Personal fitted model](models/personal.json) · [Campus fitted model](models/campus.json) · [Session results](results/sessions.csv)
 
 Nine personal sessions on October 5, 7 and 10 supplied 13,540 readings. The AirBeam and the time-matched Toronto Downtown station both averaged **4.44 µg/m³**. The largest session differences were on October 7, from **2.47 below** the station at midday to **2.89 above** it on the final trip.
 
