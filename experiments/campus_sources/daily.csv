@@ -1,0 +1,457 @@
+split,model,subset,day,rmse
+whole day,Original,both settings,2026-09-28,4.302625236401933
+whole day,Original,outdoor,2026-09-28,5.394620962262101
+whole day,Restaurants,both settings,2026-09-28,4.130813076295512
+whole day,Restaurants,outdoor,2026-09-28,5.174437756988931
+whole day,Traffic,both settings,2026-09-28,4.643654173186844
+whole day,Traffic,outdoor,2026-09-28,5.831117399027867
+whole day,Restaurants + traffic,both settings,2026-09-28,4.501278142403438
+whole day,Restaurants + traffic,outdoor,2026-09-28,5.6489652532301164
+whole day,Truck corridor,both settings,2026-09-28,4.263684355471763
+whole day,Truck corridor,outdoor,2026-09-28,5.344734437252586
+whole day,All sources,both settings,2026-09-28,4.472209009439015
+whole day,All sources,outdoor,2026-09-28,5.611761321385521
+whole day,Original,both settings,2026-09-29,2.6421253985549735
+whole day,Original,outdoor,2026-09-29,3.573786397537783
+whole day,Restaurants,both settings,2026-09-29,2.6048281685897616
+whole day,Restaurants,outdoor,2026-09-29,3.5011200152789743
+whole day,Traffic,both settings,2026-09-29,2.6239519272103795
+whole day,Traffic,outdoor,2026-09-29,3.538436332848909
+whole day,Restaurants + traffic,both settings,2026-09-29,2.6205613974399142
+whole day,Restaurants + traffic,outdoor,2026-09-29,3.5318292848081483
+whole day,Truck corridor,both settings,2026-09-29,2.805007037859667
+whole day,Truck corridor,outdoor,2026-09-29,3.886229369298933
+whole day,All sources,both settings,2026-09-29,2.7442736774862975
+whole day,All sources,outdoor,2026-09-29,3.7705953180188043
+whole day,Original,both settings,2026-09-30,6.508060047686889
+whole day,Original,outdoor,2026-09-30,7.798143334587618
+whole day,Restaurants,both settings,2026-09-30,6.51296561318479
+whole day,Restaurants,outdoor,2026-09-30,7.808763139080162
+whole day,Traffic,both settings,2026-09-30,6.462528144548342
+whole day,Traffic,outdoor,2026-09-30,7.699261716165774
+whole day,Restaurants + traffic,both settings,2026-09-30,6.4769551198612145
+whole day,Restaurants + traffic,outdoor,2026-09-30,7.73065434853768
+whole day,Truck corridor,both settings,2026-09-30,6.500520804104031
+whole day,Truck corridor,outdoor,2026-09-30,7.781809406638921
+whole day,All sources,both settings,2026-09-30,6.466993264921056
+whole day,All sources,outdoor,2026-09-30,7.708983847992842
+whole day,Original,both settings,2026-10-01,5.210212694525066
+whole day,Original,outdoor,2026-10-01,10.360096748871872
+whole day,Restaurants,both settings,2026-10-01,5.278308071223683
+whole day,Restaurants,outdoor,2026-10-01,10.511589560927526
+whole day,Traffic,both settings,2026-10-01,5.152288889324155
+whole day,Traffic,outdoor,2026-10-01,10.231046474600289
+whole day,Restaurants + traffic,both settings,2026-10-01,5.233238235434224
+whole day,Restaurants + traffic,outdoor,2026-10-01,10.411348046186765
+whole day,Truck corridor,both settings,2026-10-01,5.202467971223654
+whole day,Truck corridor,outdoor,2026-10-01,10.342852116375859
+whole day,All sources,both settings,2026-10-01,5.235207404387013
+whole day,All sources,outdoor,2026-10-01,10.415729866227245
+whole day,Original,both settings,2026-10-02,2.5185904590284522
+whole day,Original,outdoor,2026-10-02,2.1600552797794372
+whole day,Restaurants,both settings,2026-10-02,2.572196532830326
+whole day,Restaurants,outdoor,2026-10-02,2.4857951027907004
+whole day,Traffic,both settings,2026-10-02,2.5116776419936118
+whole day,Traffic,outdoor,2026-10-02,2.1149479732393406
+whole day,Restaurants + traffic,both settings,2026-10-02,2.556349477605928
+whole day,Restaurants + traffic,outdoor,2026-10-02,2.3934254030743407
+whole day,Truck corridor,both settings,2026-10-02,2.5303807469556974
+whole day,Truck corridor,outdoor,2026-10-02,2.235162902509133
+whole day,All sources,both settings,2026-10-02,2.5625511101400944
+whole day,All sources,outdoor,2026-10-02,2.4299235814165976
+whole day,Original,both settings,2026-10-03,1.735848447613752
+whole day,Original,outdoor,2026-10-03,1.6304203259661338
+whole day,Restaurants,both settings,2026-10-03,1.7837243041154567
+whole day,Restaurants,outdoor,2026-10-03,1.6835022142150802
+whole day,Traffic,both settings,2026-10-03,2.091853957454783
+whole day,Traffic,outdoor,2026-10-03,2.0201118151809805
+whole day,Restaurants + traffic,both settings,2026-10-03,2.0497800151874195
+whole day,Restaurants + traffic,outdoor,2026-10-03,1.9745726936504597
+whole day,Truck corridor,both settings,2026-10-03,1.7273764469097905
+whole day,Truck corridor,outdoor,2026-10-03,1.6209997858556973
+whole day,All sources,both settings,2026-10-03,2.0497572207245662
+whole day,All sources,outdoor,2026-10-03,1.9745479908605352
+whole day,Original,both settings,2026-10-05,2.7409655171420892
+whole day,Original,outdoor,2026-10-05,2.838840311753409
+whole day,Restaurants,both settings,2026-10-05,2.7532921662533663
+whole day,Restaurants,outdoor,2026-10-05,2.851619313353219
+whole day,Traffic,both settings,2026-10-05,2.775770944350357
+whole day,Traffic,outdoor,2026-10-05,2.8749228586120212
+whole day,Restaurants + traffic,both settings,2026-10-05,2.7499843648794324
+whole day,Restaurants + traffic,outdoor,2026-10-05,2.848190130561587
+whole day,Truck corridor,both settings,2026-10-05,2.8464935639841524
+whole day,Truck corridor,outdoor,2026-10-05,2.9482392274002653
+whole day,All sources,both settings,2026-10-05,2.8259381929495406
+whole day,All sources,outdoor,2026-10-05,2.926930161092299
+whole day,Original,both settings,2026-10-06,3.8928008191902093
+whole day,Original,outdoor,2026-10-06,2.711525728475362
+whole day,Restaurants,both settings,2026-10-06,3.9281246188929635
+whole day,Restaurants,outdoor,2026-10-06,2.7622356691119925
+whole day,Traffic,both settings,2026-10-06,3.8717910012332823
+whole day,Traffic,outdoor,2026-10-06,2.6811314728962974
+whole day,Restaurants + traffic,both settings,2026-10-06,3.9139347829032776
+whole day,Restaurants + traffic,outdoor,2026-10-06,2.74192286056538
+whole day,Truck corridor,both settings,2026-10-06,3.9135467405653577
+whole day,Truck corridor,outdoor,2026-10-06,2.7413662987326823
+whole day,All sources,both settings,2026-10-06,3.9334834963078227
+whole day,All sources,outdoor,2026-10-06,2.769887173020379
+whole day,Original,both settings,2026-10-07,3.9595833343140114
+whole day,Original,outdoor,2026-10-07,3.5944671283554106
+whole day,Restaurants,both settings,2026-10-07,3.9757722830963385
+whole day,Restaurants,outdoor,2026-10-07,3.6138422072685645
+whole day,Traffic,both settings,2026-10-07,3.9467196609630957
+whole day,Traffic,outdoor,2026-10-07,3.5790537463064442
+whole day,Restaurants + traffic,both settings,2026-10-07,3.9620501387270886
+whole day,Restaurants + traffic,outdoor,2026-10-07,3.597421046028811
+whole day,Truck corridor,both settings,2026-10-07,3.9766456218306803
+whole day,Truck corridor,outdoor,2026-10-07,3.614886715412004
+whole day,All sources,both settings,2026-10-07,3.9830099022059224
+whole day,All sources,outdoor,2026-10-07,3.62249617613698
+whole day,Original,both settings,2026-10-08,2.7512855893100547
+whole day,Original,outdoor,2026-10-08,2.1429773171284032
+whole day,Restaurants,both settings,2026-10-08,2.7676147212667894
+whole day,Restaurants,outdoor,2026-10-08,2.171138208270197
+whole day,Traffic,both settings,2026-10-08,2.7043112860985614
+whole day,Traffic,outdoor,2026-10-08,2.0607935394658967
+whole day,Restaurants + traffic,both settings,2026-10-08,2.763760665251573
+whole day,Restaurants + traffic,outdoor,2026-10-08,2.1645096409532574
+whole day,Truck corridor,both settings,2026-10-08,2.772885464343916
+whole day,Truck corridor,outdoor,2026-10-08,2.180185569641126
+whole day,All sources,both settings,2026-10-08,2.779767912163801
+whole day,All sources,outdoor,2026-10-08,2.1919689664673823
+whole day,Original,both settings,2026-10-09,3.4166409052861964
+whole day,Original,outdoor,2026-10-09,2.5078869919457016
+whole day,Restaurants,both settings,2026-10-09,3.431433039105073
+whole day,Restaurants,outdoor,2026-10-09,2.5304710112924576
+whole day,Traffic,both settings,2026-10-09,3.483313225333259
+whole day,Traffic,outdoor,2026-10-09,2.608879045768361
+whole day,Restaurants + traffic,both settings,2026-10-09,3.4900149849360624
+whole day,Restaurants + traffic,outdoor,2026-10-09,2.61892060163589
+whole day,Truck corridor,both settings,2026-10-09,3.4259121940864903
+whole day,Truck corridor,outdoor,2026-10-09,2.522054268272454
+whole day,All sources,both settings,2026-10-09,3.511378943598201
+whole day,All sources,outdoor,2026-10-09,2.6508043437054956
+whole day,Original,both settings,2026-10-10,1.5375436671161837
+whole day,Original,outdoor,2026-10-10,1.5375436671161837
+whole day,Restaurants,both settings,2026-10-10,1.5278710142325749
+whole day,Restaurants,outdoor,2026-10-10,1.5278710142325749
+whole day,Traffic,both settings,2026-10-10,1.460137149659264
+whole day,Traffic,outdoor,2026-10-10,1.460137149659264
+whole day,Restaurants + traffic,both settings,2026-10-10,1.4752003867256955
+whole day,Restaurants + traffic,outdoor,2026-10-10,1.4752003867256955
+whole day,Truck corridor,both settings,2026-10-10,1.5277160579455986
+whole day,Truck corridor,outdoor,2026-10-10,1.5277160579455986
+whole day,All sources,both settings,2026-10-10,1.469184568543259
+whole day,All sources,outdoor,2026-10-10,1.469184568543259
+whole day,Original,both settings,2026-10-12,2.9815622434272138
+whole day,Original,outdoor,2026-10-12,2.9815622434272138
+whole day,Restaurants,both settings,2026-10-12,2.3127989495668544
+whole day,Restaurants,outdoor,2026-10-12,2.3127989495668544
+whole day,Traffic,both settings,2026-10-12,2.5470883140944514
+whole day,Traffic,outdoor,2026-10-12,2.5470883140944514
+whole day,Restaurants + traffic,both settings,2026-10-12,2.204250868749795
+whole day,Restaurants + traffic,outdoor,2026-10-12,2.204250868749795
+whole day,Truck corridor,both settings,2026-10-12,2.9021748673805132
+whole day,Truck corridor,outdoor,2026-10-12,2.9021748673805132
+whole day,All sources,both settings,2026-10-12,2.138012379671807
+whole day,All sources,outdoor,2026-10-12,2.138012379671807
+whole day,Original,both settings,2026-11-02,3.2593722517977435
+whole day,Original,outdoor,2026-11-02,3.2593722517977435
+whole day,Restaurants,both settings,2026-11-02,3.2200174356477107
+whole day,Restaurants,outdoor,2026-11-02,3.2200174356477107
+whole day,Traffic,both settings,2026-11-02,3.1797852542432428
+whole day,Traffic,outdoor,2026-11-02,3.1797852542432428
+whole day,Restaurants + traffic,both settings,2026-11-02,3.1050685705792533
+whole day,Restaurants + traffic,outdoor,2026-11-02,3.1050685705792533
+whole day,Truck corridor,both settings,2026-11-02,3.304901921021827
+whole day,Truck corridor,outdoor,2026-11-02,3.304901921021827
+whole day,All sources,both settings,2026-11-02,3.1376562736791986
+whole day,All sources,outdoor,2026-11-02,3.1376562736791986
+whole day,Original,both settings,2026-11-03,3.2114349377388836
+whole day,Original,outdoor,2026-11-03,2.129858592670235
+whole day,Restaurants,both settings,2026-11-03,3.2656936403863073
+whole day,Restaurants,outdoor,2026-11-03,2.264422745301797
+whole day,Traffic,both settings,2026-11-03,3.254077650070532
+whole day,Traffic,outdoor,2026-11-03,2.236109474478116
+whole day,Restaurants + traffic,both settings,2026-11-03,3.295857393566304
+whole day,Restaurants + traffic,outdoor,2026-11-03,2.336797020671244
+whole day,Truck corridor,both settings,2026-11-03,3.211672805627732
+whole day,Truck corridor,outdoor,2026-11-03,2.1304619909400544
+whole day,All sources,both settings,2026-11-03,3.2990418728589943
+whole day,All sources,outdoor,2026-11-03,2.3443455100215727
+whole day,Original,both settings,2026-11-04,1.4796248602192799
+whole day,Original,outdoor,2026-11-04,1.3786642039410955
+whole day,Restaurants,both settings,2026-11-04,1.6069599062025097
+whole day,Restaurants,outdoor,2026-11-04,1.526627656511588
+whole day,Traffic,both settings,2026-11-04,1.59360103791475
+whole day,Traffic,outdoor,2026-11-04,1.5112338556680542
+whole day,Restaurants + traffic,both settings,2026-11-04,1.6386830922272073
+whole day,Restaurants + traffic,outdoor,2026-11-04,1.56307608213487
+whole day,Truck corridor,both settings,2026-11-04,1.4326292647230712
+whole day,Truck corridor,outdoor,2026-11-04,1.323261483300644
+whole day,All sources,both settings,2026-11-04,1.5941317740575027
+whole day,All sources,outdoor,2026-11-04,1.511845965038901
+whole day,Original,both settings,2026-11-05,3.361170812973897
+whole day,Original,outdoor,2026-11-05,3.361170812973897
+whole day,Restaurants,both settings,2026-11-05,3.733964995586218
+whole day,Restaurants,outdoor,2026-11-05,3.733964995586218
+whole day,Traffic,both settings,2026-11-05,3.349137512664345
+whole day,Traffic,outdoor,2026-11-05,3.349137512664345
+whole day,Restaurants + traffic,both settings,2026-11-05,3.787455072161481
+whole day,Restaurants + traffic,outdoor,2026-11-05,3.787455072161481
+whole day,Truck corridor,both settings,2026-11-05,3.4000627494132463
+whole day,Truck corridor,outdoor,2026-11-05,3.4000627494132463
+whole day,All sources,both settings,2026-11-05,3.7940017587747383
+whole day,All sources,outdoor,2026-11-05,3.7940017587747383
+whole day,Original,both settings,2026-11-06,3.1512599582714316
+whole day,Original,outdoor,2026-11-06,3.1512599582714316
+whole day,Restaurants,both settings,2026-11-06,3.7269733584791815
+whole day,Restaurants,outdoor,2026-11-06,3.7269733584791815
+whole day,Traffic,both settings,2026-11-06,3.249726723171119
+whole day,Traffic,outdoor,2026-11-06,3.249726723171119
+whole day,Restaurants + traffic,both settings,2026-11-06,3.767988715740922
+whole day,Restaurants + traffic,outdoor,2026-11-06,3.767988715740922
+whole day,Truck corridor,both settings,2026-11-06,3.1847630005677408
+whole day,Truck corridor,outdoor,2026-11-06,3.1847630005677408
+whole day,All sources,both settings,2026-11-06,3.750478615218677
+whole day,All sources,outdoor,2026-11-06,3.750478615218677
+whole day,Original,both settings,2026-11-08,2.7429597890662407
+whole day,Original,outdoor,2026-11-08,4.160621539288409
+whole day,Restaurants,both settings,2026-11-08,2.5652291603008672
+whole day,Restaurants,outdoor,2026-11-08,3.3959205770725926
+whole day,Traffic,both settings,2026-11-08,2.594732243822733
+whole day,Traffic,outdoor,2026-11-08,3.530540262618778
+whole day,Restaurants + traffic,both settings,2026-11-08,2.5920164629749567
+whole day,Restaurants + traffic,outdoor,2026-11-08,3.5183003496107816
+whole day,Truck corridor,both settings,2026-11-08,2.739534410094483
+whole day,Truck corridor,outdoor,2026-11-08,4.146775424181094
+whole day,All sources,both settings,2026-11-08,2.582485840393647
+whole day,All sources,outdoor,2026-11-08,3.475107976813347
+three-date blocks,Original,both settings,2026-09-28,4.355445147389668
+three-date blocks,Original,outdoor,2026-09-28,5.460133422511836
+three-date blocks,Original,both settings,2026-09-29,2.4328769350331436
+three-date blocks,Original,outdoor,2026-09-29,3.0468928614579496
+three-date blocks,Original,both settings,2026-09-30,6.643364168661945
+three-date blocks,Original,outdoor,2026-09-30,7.726234783242647
+three-date blocks,Restaurants,both settings,2026-09-28,4.197226319320182
+three-date blocks,Restaurants,outdoor,2026-09-28,5.257351611584891
+three-date blocks,Restaurants,both settings,2026-09-29,2.388705030095442
+three-date blocks,Restaurants,outdoor,2026-09-29,2.953650002816668
+three-date blocks,Restaurants,both settings,2026-09-30,6.643515202146704
+three-date blocks,Restaurants,outdoor,2026-09-30,7.726571750686597
+three-date blocks,Traffic,both settings,2026-09-28,4.646765687139514
+three-date blocks,Traffic,outdoor,2026-09-28,5.833095008407125
+three-date blocks,Traffic,both settings,2026-09-29,2.42882242314238
+three-date blocks,Traffic,outdoor,2026-09-29,3.038383110741366
+three-date blocks,Traffic,both settings,2026-09-30,6.559567009202801
+three-date blocks,Traffic,outdoor,2026-09-30,7.538165010210391
+three-date blocks,Restaurants + traffic,both settings,2026-09-28,4.489721995277338
+three-date blocks,Restaurants + traffic,outdoor,2026-09-28,5.632102364235605
+three-date blocks,Restaurants + traffic,both settings,2026-09-29,2.405600032859149
+three-date blocks,Restaurants + traffic,outdoor,2026-09-29,2.9894547806935385
+three-date blocks,Restaurants + traffic,both settings,2026-09-30,6.570366157769594
+three-date blocks,Restaurants + traffic,outdoor,2026-09-30,7.562529324360612
+three-date blocks,Truck corridor,both settings,2026-09-28,4.430998973027274
+three-date blocks,Truck corridor,outdoor,2026-09-28,5.556909165085553
+three-date blocks,Truck corridor,both settings,2026-09-29,2.6024603652949576
+three-date blocks,Truck corridor,outdoor,2026-09-29,3.395118646751701
+three-date blocks,Truck corridor,both settings,2026-09-30,6.6427020425776595
+three-date blocks,Truck corridor,outdoor,2026-09-30,7.724757445438091
+three-date blocks,All sources,both settings,2026-09-28,4.53092253683974
+three-date blocks,All sources,outdoor,2026-09-28,5.684846365767894
+three-date blocks,All sources,both settings,2026-09-29,2.548858058725167
+three-date blocks,All sources,outdoor,2026-09-29,3.286554331457838
+three-date blocks,All sources,both settings,2026-09-30,6.582527067118983
+three-date blocks,All sources,outdoor,2026-09-30,7.589920052653177
+three-date blocks,Original,both settings,2026-10-01,5.216876632757721
+three-date blocks,Original,outdoor,2026-10-01,10.300512167585238
+three-date blocks,Original,both settings,2026-10-02,2.2337085475879466
+three-date blocks,Original,outdoor,2026-10-02,1.9331960222208033
+three-date blocks,Original,both settings,2026-10-03,1.652686297790518
+three-date blocks,Original,outdoor,2026-10-03,1.5999234513058824
+three-date blocks,Restaurants,both settings,2026-10-01,5.274645147801595
+three-date blocks,Restaurants,outdoor,2026-10-01,10.42994323858474
+three-date blocks,Restaurants,both settings,2026-10-02,2.327955331704195
+three-date blocks,Restaurants,outdoor,2026-10-02,2.474138356258934
+three-date blocks,Restaurants,both settings,2026-10-03,1.6844813438291524
+three-date blocks,Restaurants,outdoor,2026-10-03,1.6341739266113213
+three-date blocks,Traffic,both settings,2026-10-01,5.079551809368721
+three-date blocks,Traffic,outdoor,2026-10-01,9.99203949840825
+three-date blocks,Traffic,both settings,2026-10-02,2.233598377132589
+three-date blocks,Traffic,outdoor,2026-10-02,1.9324899948960923
+three-date blocks,Traffic,both settings,2026-10-03,1.84179681500809
+three-date blocks,Traffic,outdoor,2026-10-03,1.802677626541105
+three-date blocks,Restaurants + traffic,both settings,2026-10-01,5.169999729892972
+three-date blocks,Restaurants + traffic,outdoor,2026-10-01,10.195341274333755
+three-date blocks,Restaurants + traffic,both settings,2026-10-02,2.3186810065094066
+three-date blocks,Restaurants + traffic,outdoor,2026-10-02,2.4253623395806048
+three-date blocks,Restaurants + traffic,both settings,2026-10-03,1.8262323660365727
+three-date blocks,Restaurants + traffic,outdoor,2026-10-03,1.7860700669830611
+three-date blocks,Truck corridor,both settings,2026-10-01,5.1962462390865305
+three-date blocks,Truck corridor,outdoor,2026-10-01,10.254242763931202
+three-date blocks,Truck corridor,both settings,2026-10-02,2.2413722745054603
+three-date blocks,Truck corridor,outdoor,2026-10-02,1.9817751248965836
+three-date blocks,Truck corridor,both settings,2026-10-03,1.605302679362695
+three-date blocks,Truck corridor,outdoor,2026-10-03,1.548739492536832
+three-date blocks,All sources,both settings,2026-10-01,5.163787802700732
+three-date blocks,All sources,outdoor,2026-10-01,10.1813946544407
+three-date blocks,All sources,both settings,2026-10-02,2.322874196109385
+three-date blocks,All sources,outdoor,2026-10-02,2.447511638787798
+three-date blocks,All sources,both settings,2026-10-03,1.8016931672502052
+three-date blocks,All sources,outdoor,2026-10-03,1.759859838339415
+three-date blocks,Original,both settings,2026-10-05,2.7593681007547537
+three-date blocks,Original,outdoor,2026-10-05,2.8579720656729783
+three-date blocks,Original,both settings,2026-10-06,3.9161265337408686
+three-date blocks,Original,outdoor,2026-10-06,2.7368499023917265
+three-date blocks,Restaurants,both settings,2026-10-05,2.774656001591149
+three-date blocks,Restaurants,outdoor,2026-10-05,2.873820583226939
+three-date blocks,Restaurants,both settings,2026-10-06,3.9505694446467707
+three-date blocks,Restaurants,outdoor,2026-10-06,2.7861413153675074
+three-date blocks,Traffic,both settings,2026-10-05,2.8022174422286454
+three-date blocks,Traffic,outdoor,2026-10-05,2.902392521884691
+three-date blocks,Traffic,both settings,2026-10-06,3.895121652095073
+three-date blocks,Traffic,outdoor,2026-10-06,2.706565247882966
+three-date blocks,Restaurants + traffic,both settings,2026-10-05,2.7597315705165233
+three-date blocks,Restaurants + traffic,outdoor,2026-10-05,2.8583488650128017
+three-date blocks,Restaurants + traffic,both settings,2026-10-06,3.9287309464359987
+three-date blocks,Restaurants + traffic,outdoor,2026-10-06,2.7549402596392767
+three-date blocks,Truck corridor,both settings,2026-10-05,2.9090029135663893
+three-date blocks,Truck corridor,outdoor,2026-10-05,3.0130908497813165
+three-date blocks,Truck corridor,both settings,2026-10-06,3.9591752831142273
+three-date blocks,Truck corridor,outdoor,2026-10-06,2.7983881112543707
+three-date blocks,All sources,both settings,2026-10-05,2.8811668854322723
+three-date blocks,All sources,outdoor,2026-10-05,2.9842351825786815
+three-date blocks,All sources,both settings,2026-10-06,3.973179449639623
+three-date blocks,All sources,outdoor,2026-10-06,2.8182598375306345
+three-date blocks,Original,both settings,2026-10-07,3.992901797451465
+three-date blocks,Original,outdoor,2026-10-07,3.5858349905360503
+three-date blocks,Original,both settings,2026-10-08,2.962352146657358
+three-date blocks,Original,outdoor,2026-10-08,2.241053528952756
+three-date blocks,Original,both settings,2026-10-09,3.5932276335710194
+three-date blocks,Original,outdoor,2026-10-09,2.669930287778572
+three-date blocks,Restaurants,both settings,2026-10-07,4.015482331946123
+three-date blocks,Restaurants,outdoor,2026-10-07,3.61314363117806
+three-date blocks,Restaurants,both settings,2026-10-08,2.989230977758326
+three-date blocks,Restaurants,outdoor,2026-10-08,2.28866311038366
+three-date blocks,Restaurants,both settings,2026-10-09,3.6240022420910223
+three-date blocks,Restaurants,outdoor,2026-10-09,2.7162507750005305
+three-date blocks,Traffic,both settings,2026-10-07,3.9874488003058097
+three-date blocks,Traffic,outdoor,2026-10-07,3.5792321801145714
+three-date blocks,Traffic,both settings,2026-10-08,2.8806258011660453
+three-date blocks,Traffic,outdoor,2026-10-08,2.0925029382514957
+three-date blocks,Traffic,both settings,2026-10-09,3.640053213185747
+three-date blocks,Traffic,outdoor,2026-10-09,2.7402533022756455
+three-date blocks,Restaurants + traffic,both settings,2026-10-07,4.01385679638524
+three-date blocks,Restaurants + traffic,outdoor,2026-10-07,3.611179497847358
+three-date blocks,Restaurants + traffic,both settings,2026-10-08,2.9397323057092812
+three-date blocks,Restaurants + traffic,outdoor,2026-10-08,2.20053259985285
+three-date blocks,Restaurants + traffic,both settings,2026-10-09,3.662817852742193
+three-date blocks,Restaurants + traffic,outdoor,2026-10-09,2.7741181701052913
+three-date blocks,Truck corridor,both settings,2026-10-07,4.014830301996699
+three-date blocks,Truck corridor,outdoor,2026-10-07,3.6123558166631167
+three-date blocks,Truck corridor,both settings,2026-10-08,3.0105830287205424
+three-date blocks,Truck corridor,outdoor,2026-10-08,2.326087238398155
+three-date blocks,Truck corridor,both settings,2026-10-09,3.6087792350920056
+three-date blocks,Truck corridor,outdoor,2026-10-09,2.6933880224870053
+three-date blocks,All sources,both settings,2026-10-07,4.04035481093662
+three-date blocks,All sources,outdoor,2026-10-07,3.643163304252536
+three-date blocks,All sources,both settings,2026-10-08,2.983842934716999
+three-date blocks,All sources,outdoor,2026-10-08,2.279164901458161
+three-date blocks,All sources,both settings,2026-10-09,3.6897368727611006
+three-date blocks,All sources,outdoor,2026-10-09,2.8139041784176118
+three-date blocks,Original,both settings,2026-10-10,1.551997713500722
+three-date blocks,Original,outdoor,2026-10-10,1.551997713500722
+three-date blocks,Original,both settings,2026-10-12,2.9512031656652398
+three-date blocks,Original,outdoor,2026-10-12,2.9512031656652398
+three-date blocks,Original,both settings,2026-11-02,3.3360517033245807
+three-date blocks,Original,outdoor,2026-11-02,3.3360517033245807
+three-date blocks,Restaurants,both settings,2026-10-10,1.4801971295545546
+three-date blocks,Restaurants,outdoor,2026-10-10,1.4801971295545546
+three-date blocks,Restaurants,both settings,2026-10-12,2.2529323095348324
+three-date blocks,Restaurants,outdoor,2026-10-12,2.2529323095348324
+three-date blocks,Restaurants,both settings,2026-11-02,3.2884819446649898
+three-date blocks,Restaurants,outdoor,2026-11-02,3.2884819446649898
+three-date blocks,Traffic,both settings,2026-10-10,1.4263598147499579
+three-date blocks,Traffic,outdoor,2026-10-10,1.4263598147499579
+three-date blocks,Traffic,both settings,2026-10-12,2.435963142945289
+three-date blocks,Traffic,outdoor,2026-10-12,2.435963142945289
+three-date blocks,Traffic,both settings,2026-11-02,3.237505405857279
+three-date blocks,Traffic,outdoor,2026-11-02,3.237505405857279
+three-date blocks,Restaurants + traffic,both settings,2026-10-10,1.4006612080453373
+three-date blocks,Restaurants + traffic,outdoor,2026-10-10,1.4006612080453373
+three-date blocks,Restaurants + traffic,both settings,2026-10-12,2.129585913697198
+three-date blocks,Restaurants + traffic,outdoor,2026-10-12,2.129585913697198
+three-date blocks,Restaurants + traffic,both settings,2026-11-02,3.1631282256068234
+three-date blocks,Restaurants + traffic,outdoor,2026-11-02,3.1631282256068234
+three-date blocks,Truck corridor,both settings,2026-10-10,1.5246768128269963
+three-date blocks,Truck corridor,outdoor,2026-10-10,1.5246768128269963
+three-date blocks,Truck corridor,both settings,2026-10-12,2.8751308113247434
+three-date blocks,Truck corridor,outdoor,2026-10-12,2.8751308113247434
+three-date blocks,Truck corridor,both settings,2026-11-02,3.3730545650527546
+three-date blocks,Truck corridor,outdoor,2026-11-02,3.3730545650527546
+three-date blocks,All sources,both settings,2026-10-10,1.374490252919221
+three-date blocks,All sources,outdoor,2026-10-10,1.374490252919221
+three-date blocks,All sources,both settings,2026-10-12,2.0520389750227883
+three-date blocks,All sources,outdoor,2026-10-12,2.0520389750227883
+three-date blocks,All sources,both settings,2026-11-02,3.1853621645629886
+three-date blocks,All sources,outdoor,2026-11-02,3.1853621645629886
+three-date blocks,Original,both settings,2026-11-03,3.144381295983955
+three-date blocks,Original,outdoor,2026-11-03,1.9475049696684321
+three-date blocks,Original,both settings,2026-11-04,1.3809507542920316
+three-date blocks,Original,outdoor,2026-11-04,1.3066144779705167
+three-date blocks,Original,both settings,2026-11-05,3.2387232460265443
+three-date blocks,Original,outdoor,2026-11-05,3.2387232460265443
+three-date blocks,Restaurants,both settings,2026-11-03,3.207031412584436
+three-date blocks,Restaurants,outdoor,2026-11-03,2.112412441657681
+three-date blocks,Restaurants,both settings,2026-11-04,1.5045053307636893
+three-date blocks,Restaurants,outdoor,2026-11-04,1.4481628476650084
+three-date blocks,Restaurants,both settings,2026-11-05,3.6048997617120353
+three-date blocks,Restaurants,outdoor,2026-11-05,3.6048997617120353
+three-date blocks,Traffic,both settings,2026-11-03,3.200976411367745
+three-date blocks,Traffic,outdoor,2026-11-03,2.096903181084775
+three-date blocks,Traffic,both settings,2026-11-04,1.4626750076062518
+three-date blocks,Traffic,outdoor,2026-11-04,1.4005075679543482
+three-date blocks,Traffic,both settings,2026-11-05,3.255715213347906
+three-date blocks,Traffic,outdoor,2026-11-05,3.255715213347906
+three-date blocks,Restaurants + traffic,both settings,2026-11-03,3.2497693161204837
+three-date blocks,Restaurants + traffic,outdoor,2026-11-03,2.219590809639503
+three-date blocks,Restaurants + traffic,both settings,2026-11-04,1.5087171132778945
+three-date blocks,Restaurants + traffic,outdoor,2026-11-04,1.452947506186499
+three-date blocks,Restaurants + traffic,both settings,2026-11-05,3.688606591070563
+three-date blocks,Restaurants + traffic,outdoor,2026-11-05,3.688606591070563
+three-date blocks,Truck corridor,both settings,2026-11-03,3.141281483437164
+three-date blocks,Truck corridor,outdoor,2026-11-03,1.9390699756551515
+three-date blocks,Truck corridor,both settings,2026-11-04,1.3458646826824374
+three-date blocks,Truck corridor,outdoor,2026-11-04,1.2659379076187338
+three-date blocks,Truck corridor,both settings,2026-11-05,3.2733083105752416
+three-date blocks,Truck corridor,outdoor,2026-11-05,3.2733083105752416
+three-date blocks,All sources,both settings,2026-11-03,3.251104781609128
+three-date blocks,All sources,outdoor,2026-11-03,2.2228789115078267
+three-date blocks,All sources,both settings,2026-11-04,1.4832338482038638
+three-date blocks,All sources,outdoor,2026-11-04,1.4239606165888616
+three-date blocks,All sources,both settings,2026-11-05,3.6914961962985187
+three-date blocks,All sources,outdoor,2026-11-05,3.6914961962985187
+three-date blocks,Original,both settings,2026-11-06,3.209406159398286
+three-date blocks,Original,outdoor,2026-11-06,3.209406159398286
+three-date blocks,Original,both settings,2026-11-08,1.8445191237888765
+three-date blocks,Original,outdoor,2026-11-08,3.6488934719688983
+three-date blocks,Restaurants,both settings,2026-11-06,3.6467188260104355
+three-date blocks,Restaurants,outdoor,2026-11-06,3.6467188260104355
+three-date blocks,Restaurants,both settings,2026-11-08,1.588367889620685
+three-date blocks,Restaurants,outdoor,2026-11-08,2.8157551061221113
+three-date blocks,Traffic,both settings,2026-11-06,3.2770939273565816
+three-date blocks,Traffic,outdoor,2026-11-06,3.2770939273565816
+three-date blocks,Traffic,both settings,2026-11-08,1.7815962424623448
+three-date blocks,Traffic,outdoor,2026-11-08,3.4520876444866295
+three-date blocks,Restaurants + traffic,both settings,2026-11-06,3.731674246565573
+three-date blocks,Restaurants + traffic,outdoor,2026-11-06,3.731674246565573
+three-date blocks,Restaurants + traffic,both settings,2026-11-08,1.7452939723008245
+three-date blocks,Restaurants + traffic,outdoor,2026-11-08,3.3365701118968443
+three-date blocks,Truck corridor,both settings,2026-11-06,3.213675097998716
+three-date blocks,Truck corridor,outdoor,2026-11-06,3.213675097998716
+three-date blocks,Truck corridor,both settings,2026-11-08,1.839910654810778
+three-date blocks,Truck corridor,outdoor,2026-11-08,3.6346146481044186
+three-date blocks,All sources,both settings,2026-11-06,3.715711993329887
+three-date blocks,All sources,outdoor,2026-11-06,3.715711993329887
+three-date blocks,All sources,both settings,2026-11-08,1.7390814821718523
+three-date blocks,All sources,outdoor,2026-11-08,3.3166420355367694
