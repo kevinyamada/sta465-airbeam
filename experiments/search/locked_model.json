@@ -1,0 +1,266 @@
+{
+  "criterion": "mean of blocked and leave-one-day-out macro daily RMSE; blend rules cross-fitted by date block",
+  "recipe": {
+    "method": "stack",
+    "n": 8,
+    "diverse": true,
+    "penalty": 1.0,
+    "split": 0.5,
+    "protect": 0.0
+  },
+  "recipe_index": 49,
+  "selection_rmse": 2.6998890888326983,
+  "weights": {
+    "Unknown": {
+      "spline_spatial_smoothed_balanced_350_0_0": 0.19698296857163525,
+      "extra_spatial_setting_dates_0_0_1": 0.12875689088820036,
+      "ridge_temp_absolute_balanced_650_0_0": 0.10622925417290692,
+      "past_spatial_temp_smoothed_balanced_6_0_0": 0.13156392734768907,
+      "lightgbm_temp_city_known_1_0_0": 0.13183031047027655,
+      "huber_temp_smoothed_dates_240_140_0": 0.12407804455612215,
+      "hist_spatial_city_known_1_0_0": 0.11245389159476715,
+      "xgboost_temp_setting_dates_0_0_1": 0.06810471239840263
+    },
+    "Indoor": {
+      "spline_spatial_smoothed_balanced_350_0_0": 0.2712099525465962,
+      "extra_spatial_setting_dates_0_0_1": 0.13939191247014543,
+      "ridge_temp_absolute_balanced_650_0_0": 0.05311462708645346,
+      "past_spatial_temp_smoothed_balanced_6_0_0": 0.06578196367384453,
+      "lightgbm_temp_city_known_1_0_0": 0.06591515523513827,
+      "ridge_spatial_absolute_balanced_650_300_0": 0.057212701557552044,
+      "huber_temp_smoothed_dates_240_140_0": 0.06203902227806107,
+      "lightgbm_spatial_city_known_1_0_0": 0.014383135425233952,
+      "hist_spatial_city_known_1_0_0": 0.07055031652080297,
+      "catboost_temp_absolute_cells_0_0_0": 0.09166066897808592,
+      "xgboost_temp_setting_dates_0_0_1": 0.0582751329668217,
+      "neighbors_temp_setting_balanced_160_0_0": 0.05046541126126451
+    },
+    "Outdoor": {
+      "spline_spatial_smoothed_balanced_350_0_0": 0.09849148428581762,
+      "extra_spatial_setting_dates_0_0_1": 0.06437844544410018,
+      "spline_spatial_setting_dates_800_0_0": 0.06110730269278547,
+      "extra_temp_setting_dates_0_0_1": 0.0750045933752483,
+      "ridge_temp_absolute_balanced_650_0_0": 0.05311462708645346,
+      "ridge_temp_smoothed_balanced_260_0_0": 0.046402944377882144,
+      "past_spatial_temp_smoothed_balanced_6_0_0": 0.06578196367384453,
+      "lightgbm_temp_city_known_1_0_0": 0.06591515523513827,
+      "past_spatial_temp_smoothed_balanced_2_0_0": 0.05086899084645975,
+      "huber_temp_smoothed_dates_240_140_0": 0.12204721323620366,
+      "lightgbm_spatial_city_known_1_0_0": 0.04991572126632157,
+      "hist_spatial_city_known_1_0_0": 0.056226945797383576,
+      "xgboost_temp_setting_dates_0_0_1": 0.034052356199201314,
+      "fourier_temp_setting_balanced_250_0_0": 0.09126315256685434,
+      "background_minimal_smoothed_cells_0_0_0": 0.06542910391630585
+    }
+  },
+  "members": {
+    "background_minimal_smoothed_cells_0_0_0": {
+      "family": "background",
+      "profile": "minimal",
+      "anchor": "smoothed",
+      "weight": "cells",
+      "param": 0,
+      "scale": 0,
+      "log": false
+    },
+    "catboost_temp_absolute_cells_0_0_0": {
+      "family": "catboost",
+      "profile": "temp",
+      "anchor": "absolute",
+      "weight": "cells",
+      "param": 0,
+      "scale": 0,
+      "log": false
+    },
+    "extra_spatial_setting_dates_0_0_1": {
+      "family": "extra",
+      "profile": "spatial",
+      "anchor": "setting",
+      "weight": "dates",
+      "param": 0,
+      "scale": 0,
+      "log": true
+    },
+    "extra_temp_setting_dates_0_0_1": {
+      "family": "extra",
+      "profile": "temp",
+      "anchor": "setting",
+      "weight": "dates",
+      "param": 0,
+      "scale": 0,
+      "log": true
+    },
+    "fourier_temp_setting_balanced_250_0_0": {
+      "family": "fourier",
+      "profile": "temp",
+      "anchor": "setting",
+      "weight": "balanced",
+      "param": 250,
+      "scale": 0,
+      "log": false
+    },
+    "hist_spatial_city_known_1_0_0": {
+      "family": "hist",
+      "profile": "spatial",
+      "anchor": "city",
+      "weight": "known",
+      "param": 1,
+      "scale": 0,
+      "log": false
+    },
+    "huber_temp_smoothed_dates_240_140_0": {
+      "family": "huber",
+      "profile": "temp",
+      "anchor": "smoothed",
+      "weight": "dates",
+      "param": 240,
+      "scale": 140,
+      "log": false
+    },
+    "lightgbm_spatial_city_known_1_0_0": {
+      "family": "lightgbm",
+      "profile": "spatial",
+      "anchor": "city",
+      "weight": "known",
+      "param": 1,
+      "scale": 0,
+      "log": false
+    },
+    "lightgbm_temp_city_known_1_0_0": {
+      "family": "lightgbm",
+      "profile": "temp",
+      "anchor": "city",
+      "weight": "known",
+      "param": 1,
+      "scale": 0,
+      "log": false
+    },
+    "neighbors_temp_setting_balanced_160_0_0": {
+      "family": "neighbors",
+      "profile": "temp",
+      "anchor": "setting",
+      "weight": "balanced",
+      "param": 160,
+      "scale": 0,
+      "log": false
+    },
+    "past_spatial_temp_smoothed_balanced_2_0_0": {
+      "family": "past_spatial",
+      "profile": "temp",
+      "anchor": "smoothed",
+      "weight": "balanced",
+      "param": 2,
+      "scale": 0,
+      "log": false
+    },
+    "past_spatial_temp_smoothed_balanced_6_0_0": {
+      "family": "past_spatial",
+      "profile": "temp",
+      "anchor": "smoothed",
+      "weight": "balanced",
+      "param": 6,
+      "scale": 0,
+      "log": false
+    },
+    "ridge_spatial_absolute_balanced_650_300_0": {
+      "family": "ridge",
+      "profile": "spatial",
+      "anchor": "absolute",
+      "weight": "balanced",
+      "param": 650,
+      "scale": 300,
+      "log": false
+    },
+    "ridge_temp_absolute_balanced_650_0_0": {
+      "family": "ridge",
+      "profile": "temp",
+      "anchor": "absolute",
+      "weight": "balanced",
+      "param": 650,
+      "scale": 0,
+      "log": false
+    },
+    "ridge_temp_smoothed_balanced_260_0_0": {
+      "family": "ridge",
+      "profile": "temp",
+      "anchor": "smoothed",
+      "weight": "balanced",
+      "param": 260,
+      "scale": 0,
+      "log": false
+    },
+    "spline_spatial_setting_dates_800_0_0": {
+      "family": "spline",
+      "profile": "spatial",
+      "anchor": "setting",
+      "weight": "dates",
+      "param": 800,
+      "scale": 0,
+      "log": false
+    },
+    "spline_spatial_smoothed_balanced_350_0_0": {
+      "family": "spline",
+      "profile": "spatial",
+      "anchor": "smoothed",
+      "weight": "balanced",
+      "param": 350,
+      "scale": 0,
+      "log": false
+    },
+    "xgboost_temp_setting_dates_0_0_1": {
+      "family": "xgboost",
+      "profile": "temp",
+      "anchor": "setting",
+      "weight": "dates",
+      "param": 0,
+      "scale": 0,
+      "log": true
+    }
+  },
+  "development_dates": [
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-12",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08"
+  ],
+  "excluded_later_dates": [
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-15",
+    "2026-11-16"
+  ],
+  "number_screened": 268,
+  "number_finalists": 34,
+  "number_blending_recipes": 54,
+  "code_sha256": {
+    "predictors.py": "0d34e188604c8acb218236bc23661a760139dde65527754749245b20d5e4a219",
+    "estimators.py": "3a7a3c0fd758e7c1601b3e38afa99c2e84b0642cab6d7c797d7231f35523d7fa",
+    "extensions.py": "e45c5535fe5c616230f32b186c3fea1fc634134db6863f28153c0479c26cc4fa",
+    "search.py": "b6a5e1fafa76a5d3fc6ae70b6eb7542533758ae8fce24a1dbe7e2eebdc5818e2",
+    "ensembles.py": "2095467b5b0b9b28fc05dedb919897148691dc09ee75bf7365693940ee4c2527",
+    "finish.py": "7c0584e6ef3a762828fb97bbdedfc610780abc99667e7dbf59a3dd167982e62c",
+    "weather_source.py": "31d1cd8846088cd4957ab14d4706104c9b04d57ee80b21b985d582bcc82cd8b0",
+    "integrity.py": "399fe524eb7e412cc99e4d3e1709935149906686f0e7a07648e33e79541b67d3",
+    "weather_hours.csv": "eb1280ceff629fdd01fb5675892f4c0a5aa22ec3007ab4d8e5eeecffdc0de409"
+  }
+}
