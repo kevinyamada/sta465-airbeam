@@ -1,0 +1,53 @@
+{
+  "indoor": {
+    "days": 14,
+    "cells": 1683,
+    "downtown_rmse": 6.049164590797837,
+    "fixed_routing_rmse": 6.049164590797837,
+    "nested_rmse": 6.049164590797837,
+    "nested_minus_downtown": 0.0,
+    "paired_interval_95": [
+      0.0,
+      0.0
+    ],
+    "days_improved": 0,
+    "days_tied": 14,
+    "outer_folds_selecting_regional_for_outdoor": 14,
+    "downtown_mae": 4.988662081965201,
+    "nested_mae": 4.988662081965201
+  },
+  "labelled": {
+    "days": 19,
+    "cells": 4729,
+    "downtown_rmse": 3.2317719457718157,
+    "fixed_routing_rmse": 3.1662638099168645,
+    "nested_rmse": 3.1662638099168645,
+    "nested_minus_downtown": -0.0655081358549512,
+    "paired_interval_95": [
+      -0.282065166507714,
+      0.15452915900266503
+    ],
+    "days_improved": 13,
+    "days_tied": 0,
+    "outer_folds_selecting_regional_for_outdoor": 19,
+    "downtown_mae": 2.3768037818431997,
+    "nested_mae": 2.319108477123704
+  },
+  "outdoor": {
+    "days": 19,
+    "cells": 3046,
+    "downtown_rmse": 3.50909862084997,
+    "fixed_routing_rmse": 3.3015904732604455,
+    "nested_rmse": 3.3015904732604455,
+    "nested_minus_downtown": -0.20750814758952507,
+    "paired_interval_95": [
+      -0.5896105457298415,
+      0.15581593710338734
+    ],
+    "days_improved": 13,
+    "days_tied": 0,
+    "outer_folds_selecting_regional_for_outdoor": 19,
+    "downtown_mae": 2.938098999219606,
+    "nested_mae": 2.7412685093054394
+  }
+}

@@ -8,6 +8,8 @@ Nine personal sessions on October 5, 7 and 10 supplied 13,540 readings. The AirB
 
 On **seven later sampling dates**, the campus model predicted setting-labelled cells with mean daily RMSE **2.92 µg/m³** and MAE **1.69 µg/m³**. The training mean had RMSE 3.64. Adding location to the station, time and setting model reduced RMSE by 0.13 on average. Its paired seven-day bootstrap interval included zero.
 
+The [December 1 outdoor station study](experiments/outdoor/README.md) compares regional PM2.5, weather and road proximity and includes the optional scorer for outdoor targets.
+
 ## Run in VS Code
 
 The project was built with Python 3.13, Git and a Chromium-based browser for PDF export. From the project folder in VS Code:

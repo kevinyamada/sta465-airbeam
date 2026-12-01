@@ -49,7 +49,7 @@ def parse_rows(raw, timezone="America/Toronto"):
     return d
 
 
-def score(input_path, output_path, model="campus", timezone="America/Toronto", refresh=False, station_path=None, column=None):
+def score(input_path, output_path, model="campus", timezone="America/Toronto", refresh=False, station_path=None, column=None, prediction_fn=predict_pair):
     if input_path.resolve()==output_path.resolve():
         raise ValueError("Choose an output path separate from the instructor's file")
     raw=pd.read_csv(input_path,dtype=str,keep_default_na=False,encoding="utf-8-sig")
@@ -65,7 +65,7 @@ def score(input_path, output_path, model="campus", timezone="America/Toronto", r
             station=read_station(path).combine_first(station)
     d=add_station(d,station)
     bundle=json.loads((MODELS/f"{model}.json").read_text(encoding="utf-8"))
-    values,used=predict_pair(bundle,d)
+    values,used=prediction_fn(bundle,d)
     if len(values)!=len(raw) or not np.isfinite(values).all() or (values<0).any():
         raise RuntimeError("Invalid prediction vector")
     empty_targets=[c for c in raw if key(c) in ("pm25","pm25prediction","predictedpm25","prediction") and raw[c].str.strip().eq("").all()]

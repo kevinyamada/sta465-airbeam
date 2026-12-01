@@ -24,17 +24,19 @@ def connection():
     return s
 
 
-def fetch_hours(start, end, output):
+def fetch_hours(start, end, output, station_id=31130, station_name=None):
     rows = {}
     dates_seen = set()
     s = connection()
     day = start
     while day <= end:
-        params = dict(stationid=31130, pol_code=124, start_day=day.day, start_month=day.month,
+        params = dict(stationid=station_id, pol_code=124, start_day=day.day, start_month=day.month,
                       start_year=day.year, showType="table", target_url="/history/pollutant.php")
         r = s.get(STATION_URL, params=params, timeout=35)
         r.raise_for_status()
         soup = BeautifulSoup(r.content, "html.parser")
+        if station_name and f"{station_name}: hourly" not in soup.get_text(" ", strip=True):
+            raise ValueError(f"Expected {station_name} in {r.url}")
         table = soup.find("table")
         if table is None:
             raise ValueError(f"Station hour table missing for {day}")
@@ -71,7 +73,7 @@ def fetch_hours(start, end, output):
         raise ValueError("No numeric station data returned")
     output.parent.mkdir(parents=True, exist_ok=True)
     frame.to_csv(output, index=False)
-    print(f"Station 31130: {len(frame)} clock labels, {frame.pm25_station.count()} numeric values -> {output}")
+    print(f"Station {station_id}: {len(frame)} clock labels, {frame.pm25_station.count()} numeric values -> {output}")
 
 
 def fetch_map():

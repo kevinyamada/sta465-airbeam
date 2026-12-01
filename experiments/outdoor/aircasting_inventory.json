@@ -1,0 +1,199 @@
+{
+  "period": [
+    "2014-01-01",
+    "2026-08-31"
+  ],
+  "bounding_box": {
+    "west": -79.408,
+    "east": -79.381,
+    "south": 43.653,
+    "north": 43.673
+  },
+  "source": "AirCasting map session listings",
+  "unique_pre_term_mobile_box_candidates": 537,
+  "mobile_candidates_with_outdoor_title_or_tag": 6,
+  "unique_fixed_candidates_marked_outdoor": 6,
+  "completed_queries": 30,
+  "queries": [
+    {
+      "mode": "mobile",
+      "sensor": "airbeam-pm",
+      "tag": "",
+      "listed": 74
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam-pm",
+      "tag": "outdoor",
+      "listed": 0
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam-pm",
+      "tag": "outdoors",
+      "listed": 0
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam-pm",
+      "tag": "outside",
+      "listed": 0
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam-pm2.5",
+      "tag": "",
+      "listed": 537
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam-pm2.5",
+      "tag": "outdoor",
+      "listed": 0
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam-pm2.5",
+      "tag": "outdoors",
+      "listed": 0
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam-pm2.5",
+      "tag": "outside",
+      "listed": 1
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam2-pm2.5",
+      "tag": "",
+      "listed": 82
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam2-pm2.5",
+      "tag": "outdoor",
+      "listed": 0
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam2-pm2.5",
+      "tag": "outdoors",
+      "listed": 0
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam2-pm2.5",
+      "tag": "outside",
+      "listed": 0
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam3-pm2.5",
+      "tag": "",
+      "listed": 381
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam3-pm2.5",
+      "tag": "outdoor",
+      "listed": 0
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam3-pm2.5",
+      "tag": "outdoors",
+      "listed": 0
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam3-pm2.5",
+      "tag": "outside",
+      "listed": 1
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam4-pm2.5",
+      "tag": "",
+      "listed": 0
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam4-pm2.5",
+      "tag": "outdoor",
+      "listed": 0
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam4-pm2.5",
+      "tag": "outdoors",
+      "listed": 0
+    },
+    {
+      "mode": "mobile",
+      "sensor": "airbeam4-pm2.5",
+      "tag": "outside",
+      "listed": 0
+    },
+    {
+      "mode": "fixed_dormant",
+      "sensor": "airbeam-pm",
+      "tag": "",
+      "listed": 0
+    },
+    {
+      "mode": "fixed_dormant",
+      "sensor": "airbeam-pm2.5",
+      "tag": "",
+      "listed": 6
+    },
+    {
+      "mode": "fixed_dormant",
+      "sensor": "airbeam2-pm2.5",
+      "tag": "",
+      "listed": 0
+    },
+    {
+      "mode": "fixed_dormant",
+      "sensor": "airbeam3-pm2.5",
+      "tag": "",
+      "listed": 6
+    },
+    {
+      "mode": "fixed_dormant",
+      "sensor": "airbeam4-pm2.5",
+      "tag": "",
+      "listed": 0
+    },
+    {
+      "mode": "fixed_active",
+      "sensor": "airbeam-pm",
+      "tag": "",
+      "listed": 0
+    },
+    {
+      "mode": "fixed_active",
+      "sensor": "airbeam-pm2.5",
+      "tag": "",
+      "listed": 0
+    },
+    {
+      "mode": "fixed_active",
+      "sensor": "airbeam2-pm2.5",
+      "tag": "",
+      "listed": 0
+    },
+    {
+      "mode": "fixed_active",
+      "sensor": "airbeam3-pm2.5",
+      "tag": "",
+      "listed": 0
+    },
+    {
+      "mode": "fixed_active",
+      "sensor": "airbeam4-pm2.5",
+      "tag": "",
+      "listed": 0
+    }
+  ]
+}
