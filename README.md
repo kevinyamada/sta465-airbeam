@@ -8,6 +8,8 @@ Nine personal sessions on October 5, 7 and 10 supplied 13,540 readings. The AirB
 
 On **seven later sampling dates**, the campus model predicted setting-labelled cells with mean daily RMSE **2.92 µg/m³** and MAE **1.69 µg/m³**. The training mean had RMSE 3.64. Adding location to the station, time and setting model reduced RMSE by 0.13 on average. Its paired seven-day bootstrap interval included zero.
 
+A broader search tested 268 model configurations and 54 ensemble rules. The frozen ensemble scored 3.05 µg/m³ on the same seven later dates. The original campus model had lower overall error and remains the recommended scorer. [Model search, weather comparisons and daily results](https://github.com/kevinyamada/sta465-airbeam/blob/research/model-search/experiments/search/README.md)
+
 ## Run in VS Code
 
 The project was built with Python 3.13, Git and a Chromium-based browser for PDF export. From the project folder in VS Code:
