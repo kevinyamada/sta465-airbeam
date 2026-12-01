@@ -1,0 +1,22 @@
+{
+  "development_timestamps": 203693,
+  "explicit_offset_or_Z": 0,
+  "course_file_fields": [
+    "Unnamed: 0",
+    "timestamp",
+    "date",
+    "pm1",
+    "pm2_5",
+    "pm10",
+    "temperature_f",
+    "humidity_pct",
+    "indoor",
+    "lon",
+    "lat"
+  ],
+  "same_day_counts_in_map_window": 1,
+  "days_with_same_day_counts": [
+    "2026-11-05"
+  ],
+  "outdoor_cells_near_recent_completed_count": 0
+}
