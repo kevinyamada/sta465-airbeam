@@ -23,3 +23,7 @@ To reproduce from the repo root in VS Code, run `python src/prepare.py` and `pyt
 On December 1 we tested whether a building sampled on at least two other dates had a repeatable indoor PM2.5 offset. Only 42 of 1,683 indoor validation cells had an unambiguous footprint within 15 m meeting that condition. Mean daily indoor RMSE increased from 6.05 to 6.11 when holding out single days and from 5.99 to 6.05 when holding out three-date blocks. The seven later dates were excluded. [Building results](building_scores.csv)
 
 Using each intersection's historically observed morning and afternoon peak times raised outdoor RMSE from 3.51 to 3.55 on single-day folds. No outdoor development cell fell within 150 m of a same-day count in the hour after its peak counting window closed. None of the 203,693 development timestamp strings in the class export contained an explicit UTC offset. The timestamps alone cannot settle the time-zone question. [Traffic results](peak_hours_scores.csv) and [coverage audit](timing_audit.json).
+
+## Delayed indoor response to outdoor pollution
+
+A fixed two-hour half-life gave greater weight to recent Downtown readings over the previous 12 completed hours. The candidate learned separate indoor adjustments for rising and falling outdoor concentrations. It applied to 1,054 of 1,683 indoor development cells. Indoor mean daily RMSE rose from 6.05 to 6.18 for single-day folds and from 5.99 to 6.25 for three-date blocks. The seven later dates were excluded. Retain the original model. [Daily comparisons](indoor_memory_scores.csv)
