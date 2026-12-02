@@ -71,3 +71,9 @@ Across 13 development dates, mean daily RMSE was 3.251 for the original model, 3
 We compared the original model with two outdoor adjustments. The first added arterial-road proximity, an indicator of recorded airport rain in the previous six completed hours, and an indicator for incomplete rain coverage. The second also allowed the road effect to change after rain. Airport rain is a proxy for campus conditions. Each fold trained only on earlier development dates. The seven benchmark dates were excluded.
 
 Across 13 dates, mean daily outdoor RMSE rose from 3.057 to 3.119 with the additive adjustment and 3.122 with the interaction. Overall scores were 3.251, 3.317 and 3.319 respectively. Only three evaluated dates had outdoor observations after recorded rain. Retain the existing scorer. The December 2 course check found only train.csv. [Paired scores](wet_road_scores.csv)
+
+## Can the latest hourly change improve predictions later in the next hour?
+
+We compared holding Downtown PM fixed with extending or reversing its last observed hourly change. The adjustment grew with elapsed minutes and reached half the previous change after one hour. It used two completed station hours and applied only to outdoor rows. The same fitted models scored all three alternatives. Each validation date used earlier development dates for training. The seven benchmark dates were excluded.
+
+All 2,271 outdoor cells had both station readings. Across 13 development dates, mean daily outdoor RMSE was 3.057 with persistence, 3.078 with continuation and 3.074 with reversal. Overall RMSE was 3.251, 3.261 and 3.268 respectively. Keep the last completed Downtown reading for this comparison. On December 2 the course repository contained only train.csv under data. [Daily results](intrahour_trend_scores.csv)
