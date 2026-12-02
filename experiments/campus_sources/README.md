@@ -35,3 +35,9 @@ We downweighted minutes spent in the same 50 m cell within an hour by the invers
 ## Forecasting later walks from earlier development dates
 
 We reserved the first seven development dates for initial training, then predicted each remaining labelled development date using only earlier dates. The previously tried training weights for repeated visits were applied only when predicting outdoor cells. Across 13 dates and 2,544 labelled cells, mean daily RMSE rose from 3.251 to 3.281. Outdoor RMSE fell from 3.057 to 3.042 across 2,271 cells. The candidate improved on nine dates, but the other four outweighed those gains on the combined metric. Indoor predictions were identical. This is a chronological sensitivity check within development data already explored, and the seven later benchmark dates were excluded. Retain the original scorer. [Scores by date](forward_dwell_scores.csv)
+
+## Filling Downtown monitor outages from nearby monitors
+
+For a missing Downtown reading in the last completed hour, we used the median of at least two Toronto regional monitors. We adjusted it by the median Downtown-minus-regional difference over the preceding 168 hours, requiring 24 paired hours. All other predictions used the original scorer. The unadjusted comparison used the same eligible cells. This validation used development dates only and excluded the seven previously inspected dates.
+
+Mean daily RMSE fell from 3.232 to 3.190 in whole-day folds and from 3.180 to 3.148 in three-date blocks. The unadjusted regional median scored 3.206 and 3.162. Both validation schemes evaluated the same 564 affected cells across only two dates. Keep the calibrated substitute as a candidate for monitor outages. Its benefit on future outage dates is uncertain. The course repository listed only train.csv under data at this check. [Daily results](gap_calibration_scores.csv)
