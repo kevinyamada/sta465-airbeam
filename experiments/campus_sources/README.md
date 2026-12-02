@@ -47,3 +47,9 @@ Mean daily RMSE fell from 3.232 to 3.190 in whole-day folds and from 3.180 to 3.
 We simulated a Downtown outage on each of 13 later development dates and fit the campus models using only earlier development dates. All methods predicted the same 2,544 labelled cells with observed Downtown and usable regional data. The simulation hid Downtown from the first required reference hour onward, including during offset calibration. The observed-Downtown comparison retained those readings. The seven benchmark dates were excluded.
 
 Mean daily RMSE was 4.523 with the existing outage fallback, 3.213 with the regional median, and 3.130 with the previously specified regional adjustment. Calibration beat the fallback on 11 of 13 dates. Using observed Downtown gave 3.251. This supports using the adjusted regional reading during outages with sufficient station coverage. The 30.8% reduction measures performance under simulated outages only. [Daily results](simulated_outage_scores.csv)
+
+## When Downtown and regional monitors disagree
+
+We tested whether extreme observed differences between Downtown and the regional median carry over to campus. At prediction time we limited the last completed hour's difference to the prior week's Tukey fences (quartiles plus or minus 1.5 interquartile ranges, at least 24 paired hours). The models and missing-data behavior stayed fixed. Each date was scored using models trained on earlier development dates. The seven benchmark dates were excluded.
+
+Mean daily RMSE across 13 development dates fell from 3.251 to 3.126. The rule changed 203 of 2,544 predictions across five station hours on four dates and improved all four daily scores. With only five affected hours, the rule remains a candidate pending independent evidence. No official target file appeared in the course repository on December 2. [Scores by date](station_disagreement_scores.csv)
