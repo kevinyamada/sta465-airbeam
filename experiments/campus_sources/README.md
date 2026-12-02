@@ -53,3 +53,9 @@ Mean daily RMSE was 4.523 with the existing outage fallback, 3.213 with the regi
 We tested whether extreme observed differences between Downtown and the regional median carry over to campus. At prediction time we limited the last completed hour's difference to the prior week's Tukey fences (quartiles plus or minus 1.5 interquartile ranges, at least 24 paired hours). The models and missing-data behavior stayed fixed. Each date was scored using models trained on earlier development dates. The seven benchmark dates were excluded.
 
 Mean daily RMSE across 13 development dates fell from 3.251 to 3.126. The rule changed 203 of 2,544 predictions across five station hours on four dates and improved all four daily scores. With only five affected hours, the rule remains a candidate pending independent evidence. No official target file appeared in the course repository on December 2. [Scores by date](station_disagreement_scores.csv)
+
+## Does seasonal daylight add information beyond the clock?
+
+We added one outdoor feature, the positive sine of solar elevation calculated from timestamp and coordinates. Existing clock, location, setting and station features stayed in the model. Indoor cells kept their original predictions. After seven initial development dates, each fold trained on earlier development dates and predicted the next labelled date.
+
+Across 13 dates and 2,544 cells, mean daily RMSE fell from 3.251 to 3.129. On the 2,271 outdoor cells it fell from 3.057 to 3.014. Eight dates improved, with the largest gain on November 6. This geometric feature also tracks season and sampling schedules, so the result cannot establish an effect of sunlight on pollution. Treat it as a candidate on repeatedly explored development dates. The seven benchmark dates were excluded. The December 2 course repository check found only train.csv under data. [Daily scores](daylight_scores.csv)
