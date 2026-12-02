@@ -22,10 +22,10 @@ def daylight(rows):
     return elevation_sine.clip(lower=0).fillna(0) * rows.setting.eq("Outdoor")
 
 
-def run():
+def evaluate(solar_feature):
     dates = sorted(DEV)
     rows = load_rows(dates)
-    sun = daylight(rows)
+    sun = solar_feature(rows)
     records = []
     for day in dates[7:]:
         train = rows.loc[rows.date < day]
@@ -52,7 +52,11 @@ def run():
                 records.append(dict(day=day, subset=label, cells=len(subset),
                     original=np.sqrt(np.mean((original[selected]-test.loc[subset,"pm"])**2)),
                     daylight=np.sqrt(np.mean((candidate[selected]-test.loc[subset,"pm"])**2))))
-    scores = pd.DataFrame(records)
+    return pd.DataFrame(records)
+
+
+def run():
+    scores = evaluate(daylight)
     scores.to_csv(HERE / "daylight_scores.csv", index=False)
     print(scores.groupby("subset")[["original","daylight"]].mean())
     print(scores.groupby("subset").cells.sum())
