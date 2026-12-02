@@ -27,3 +27,7 @@ Using each intersection's historically observed morning and afternoon peak times
 ## Delayed indoor response to outdoor pollution
 
 A fixed two-hour half-life gave greater weight to recent Downtown readings over the previous 12 completed hours. The candidate learned separate indoor adjustments for rising and falling outdoor concentrations. It applied to 1,054 of 1,683 indoor development cells. Indoor mean daily RMSE rose from 6.05 to 6.18 for single-day folds and from 5.99 to 6.25 for three-date blocks. The seven later dates were excluded. Retain the original model. [Daily comparisons](indoor_memory_scores.csv)
+
+## Repeated sampling within the same hour
+
+We downweighted minutes spent in the same 50 m cell within an hour by the inverse square root of their count. Each date and setting retained its original total training weight. The candidate used the same predictors and ridge penalty as the original scorer. On single-day development folds, outdoor RMSE fell from 3.51 to 3.45, but overall RMSE rose from 3.23 to 3.33. Three-date blocks showed the same pattern (outdoor 3.44 to 3.33, overall 3.18 to 3.27). Keep the original scorer. Both tests used development dates only. [Daily results](dwell_scores.csv)
