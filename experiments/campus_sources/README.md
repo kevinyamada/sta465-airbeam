@@ -89,3 +89,9 @@ Across 2,544 cells, mean daily RMSE was 3.251 for the original, 3.208 for the en
 For each prediction date we halved the weight of a training observation for every additional 14 calendar days of age. We normalized weights to mean one so the total weight and ridge penalty matched the baseline. The models used the same predictors, earlier training dates and validation cells. Each baseline daily score matched the previous experiment.
 
 Across 13 development dates, mean daily RMSE rose from 3.251 to 3.424. Outdoor RMSE rose from 3.057 to 3.156 despite improvements on seven dates. Retain equal training weights for this comparison. The seven benchmark dates were excluded. The December 2 course check found only train.csv under data. [Daily scores](recency_weight_scores.csv)
+
+## How should records with missing indoor/outdoor labels contribute?
+
+We compared the original shared model, dropping unknown-setting training rows, and keeping them with their own ridge-penalized adjustments to the shared coefficients. Each fold trained on earlier development dates and scored identical labelled targets. Training folds included 3,124 to 8,450 unknown-setting cells. The experiment assigned no indoor or outdoor labels to these cells. The seven benchmark dates were excluded.
+
+Across 13 dates and 2,544 validation cells, mean daily RMSE was 3.251 for the original, 3.029 after exclusion, and 2.987 with separate adjustments. Outdoor RMSE was 3.057, 2.946 and 2.908 respectively. Most of the gain was already present with simple exclusion. Keep the separate-adjustment model as a candidate for labelled targets. Its performance on unknown-setting targets is untested. The course data folder contained only train.csv on December 2. [Daily comparisons](unknown_transfer_scores.csv)
