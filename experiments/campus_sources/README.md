@@ -31,3 +31,7 @@ A fixed two-hour half-life gave greater weight to recent Downtown readings over 
 ## Repeated sampling within the same hour
 
 We downweighted minutes spent in the same 50 m cell within an hour by the inverse square root of their count. Each date and setting retained its original total training weight. The candidate used the same predictors and ridge penalty as the original scorer. On single-day development folds, outdoor RMSE fell from 3.51 to 3.45, but overall RMSE rose from 3.23 to 3.33. Three-date blocks showed the same pattern (outdoor 3.44 to 3.33, overall 3.18 to 3.27). Keep the original scorer. Both tests used development dates only. [Daily results](dwell_scores.csv)
+
+## Forecasting later walks from earlier development dates
+
+We reserved the first seven development dates for initial training, then predicted each remaining labelled development date using only earlier dates. The previously tried training weights for repeated visits were applied only when predicting outdoor cells. Across 13 dates and 2,544 labelled cells, mean daily RMSE rose from 3.251 to 3.281. Outdoor RMSE fell from 3.057 to 3.042 across 2,271 cells. The candidate improved on nine dates, but the other four outweighed those gains on the combined metric. Indoor predictions were identical. This is a chronological sensitivity check within development data already explored, and the seven later benchmark dates were excluded. Retain the original scorer. [Scores by date](forward_dwell_scores.csv)
