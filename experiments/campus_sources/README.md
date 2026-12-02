@@ -83,3 +83,9 @@ All 2,271 outdoor cells had both station readings. Across 13 development dates, 
 For each of 13 later development dates, we trained the existing scorer on earlier dates. Each ensemble member omitted a different earlier date. We compared the mean and median of member predictions with a single model using every earlier date. The methods used identical predictors and validation rows. The original scores matched the previous experiment on every date and subset. The seven benchmark dates stayed out of the experiment.
 
 Across 2,544 cells, mean daily RMSE was 3.251 for the original, 3.208 for the ensemble mean and 3.223 for the median. Outdoor RMSE was 3.057, 3.013 and 3.017 respectively. The modest gain makes averaging a candidate on these repeatedly explored dates. The December 2 course check found only train.csv under data. [Daily results](date_ensemble_scores.csv)
+
+## Do recent walks deserve more training weight?
+
+For each prediction date we halved the weight of a training observation for every additional 14 calendar days of age. We normalized weights to mean one so the total weight and ridge penalty matched the baseline. The models used the same predictors, earlier training dates and validation cells. Each baseline daily score matched the previous experiment.
+
+Across 13 development dates, mean daily RMSE rose from 3.251 to 3.424. Outdoor RMSE rose from 3.057 to 3.156 despite improvements on seven dates. Retain equal training weights for this comparison. The seven benchmark dates were excluded. The December 2 course check found only train.csv under data. [Daily scores](recency_weight_scores.csv)
