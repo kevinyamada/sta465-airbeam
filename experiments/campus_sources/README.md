@@ -101,3 +101,9 @@ Across 13 dates and 2,544 validation cells, mean daily RMSE was 3.251 for the or
 We extended the previous model so each recorded setting could have its own ridge-penalized adjustment to the shared coefficients. Each prediction used only earlier development dates. The comparison reproduced the previous model's daily scores for labelled targets and also scored rows whose setting was missing but whose PM was measured.
 
 Separate adjustments for all three groups raised mean daily RMSE from 2.987 to 3.126 on 2,544 labelled cells across 13 dates. Outdoor error rose from 2.908 to 3.006, indoor from 7.551 to 7.870, and unknown-setting from 5.214 to 5.258. The unknown-setting comparison covered 5,601 cells over 14 dates. Retain the earlier candidate with a separate adjustment only for missing settings. The seven benchmark dates were excluded. The December 2 course check found only train.csv under data. [Daily scores](setting_pooling_scores.csv)
+
+## Do unknown-setting walks carry temporary daily shifts?
+
+Starting from the model with a separate adjustment for missing settings, we fitted one additional ridge-penalized intercept for each earlier date containing unknown-setting rows. These intercepts apply only to the corresponding unknown-setting training rows. A new date gets zero for every such intercept. Both models used identical forward folds and predictors available for target rows. The previous scores matched for every date and setting. The seven benchmark dates were excluded.
+
+Mean daily RMSE across 13 labelled dates was effectively tied (2.98734 versus 2.98729). On unknown-setting observations over 14 dates it rose from 5.214 to 5.320. Outdoor RMSE moved from 2.908 to 2.905. Retain the simpler candidate. The December 3 course tree contained only train.csv under data. [Daily results](unknown_day_offsets_scores.csv)
