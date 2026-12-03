@@ -143,3 +143,9 @@ Across 13 dates and 2,544 labelled cells, direct regression scored 2.987 mean da
 We tested whether the difference between overnight Downtown PM and the previous completed hour helps predict outdoor walks. The overnight median required at least four readings from midnight through 05:59 Toronto time and was used only from 06:00 onward. Each fold learned the coefficient from earlier development dates. All 2,271 outdoor evaluation cells were eligible. The seven benchmark dates were excluded.
 
 Across 13 development dates, mean daily outdoor RMSE rose from 2.908 to 3.401. Overall RMSE rose from 2.987 to 3.377 across 2,544 labelled cells. Retain the previous-hour model. The December 3 course tree still listed only train.csv under data. [Daily scores](overnight_background_scores.csv)
+
+### December 3 | Outdoor station response at higher concentrations
+
+Tested whether the relationship between campus PM2.5 and the background station changes slope above the 75th percentile of earlier sampled outdoor station hours. The threshold was recalculated from each training fold. The experiment used the same 13 forward development dates and reproduced the previous baseline for each date and subset. The seven reserved dates were excluded.
+
+Mean daily RMSE fell from 2.9873 to 2.9541 across settings and from 2.9082 to 2.8548 outdoors. Outdoor RMSE improved on six of thirteen dates. November 2 contributed the largest gain and November 5 the largest loss. Keep as a candidate pending fresh evaluation. The course repository listed only train.csv at this check. Per-date results are in station_hinge_scores.csv.
