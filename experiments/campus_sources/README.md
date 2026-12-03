@@ -107,3 +107,9 @@ Separate adjustments for all three groups raised mean daily RMSE from 2.987 to 3
 Starting from the model with a separate adjustment for missing settings, we fitted one additional ridge-penalized intercept for each earlier date containing unknown-setting rows. These intercepts apply only to the corresponding unknown-setting training rows. A new date gets zero for every such intercept. Both models used identical forward folds and predictors available for target rows. The previous scores matched for every date and setting. The seven benchmark dates were excluded.
 
 Mean daily RMSE across 13 labelled dates was effectively tied (2.98734 versus 2.98729). On unknown-setting observations over 14 dates it rose from 5.214 to 5.320. Outdoor RMSE moved from 2.908 to 2.905. Retain the simpler candidate. The December 3 course tree contained only train.csv under data. [Daily results](unknown_day_offsets_scores.csv)
+
+## Do mapped building outlines help when a walk has no setting label?
+
+We added two indicators for unknown-setting rows using the existing campus footprint map. One marked coordinates inside a building outline and the other marked coordinates near an edge. Both were map features only. Setting labels stayed as recorded. Each fold used only earlier development dates and reproduced the previous baseline scores. The seven benchmark dates were excluded.
+
+On 5,601 unknown-setting cells over 14 dates, mean daily RMSE rose from 5.214 to 5.307. On 2,544 labelled cells it moved from 2.987 to 2.983, including an outdoor change from 2.908 to 2.900. The small labelled gain and higher unknown-setting error support keeping the previous model. The December 3 course tree listed only train.csv under data. [Daily scores](unknown_footprint_scores.csv)
