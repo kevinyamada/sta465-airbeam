@@ -95,3 +95,9 @@ Across 13 development dates, mean daily RMSE rose from 3.251 to 3.424. Outdoor R
 We compared the original shared model, dropping unknown-setting training rows, and keeping them with their own ridge-penalized adjustments to the shared coefficients. Each fold trained on earlier development dates and scored identical labelled targets. Training folds included 3,124 to 8,450 unknown-setting cells. The experiment assigned no indoor or outdoor labels to these cells. The seven benchmark dates were excluded.
 
 Across 13 dates and 2,544 validation cells, mean daily RMSE was 3.251 for the original, 3.029 after exclusion, and 2.987 with separate adjustments. Outdoor RMSE was 3.057, 2.946 and 2.908 respectively. Most of the gain was already present with simple exclusion. Keep the separate-adjustment model as a candidate for labelled targets. Its performance on unknown-setting targets is untested. The course data folder contained only train.csv on December 2. [Daily comparisons](unknown_transfer_scores.csv)
+
+## Should indoor and outdoor rows also get separate adjustments?
+
+We extended the previous model so each recorded setting could have its own ridge-penalized adjustment to the shared coefficients. Each prediction used only earlier development dates. The comparison reproduced the previous model's daily scores for labelled targets and also scored rows whose setting was missing but whose PM was measured.
+
+Separate adjustments for all three groups raised mean daily RMSE from 2.987 to 3.126 on 2,544 labelled cells across 13 dates. Outdoor error rose from 2.908 to 3.006, indoor from 7.551 to 7.870, and unknown-setting from 5.214 to 5.258. The unknown-setting comparison covered 5,601 cells over 14 dates. Retain the earlier candidate with a separate adjustment only for missing settings. The seven benchmark dates were excluded. The December 2 course check found only train.csv under data. [Daily scores](setting_pooling_scores.csv)
