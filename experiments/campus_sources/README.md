@@ -149,3 +149,9 @@ Across 13 development dates, mean daily outdoor RMSE rose from 2.908 to 3.401. O
 Tested whether the relationship between campus PM2.5 and the background station changes slope above the 75th percentile of earlier sampled outdoor station hours. The threshold was recalculated from each training fold. The experiment used the same 13 forward development dates and reproduced the previous baseline for each date and subset. The seven reserved dates were excluded.
 
 Mean daily RMSE fell from 2.9873 to 2.9541 across settings and from 2.9082 to 2.8548 outdoors. Outdoor RMSE improved on six of thirteen dates. November 2 contributed the largest gain and November 5 the largest loss. Keep as a candidate pending fresh evaluation. The course repository listed only train.csv at this check. Per-date results are in station_hinge_scores.csv.
+
+## Does the station reading predict campus PM differently across campus?
+
+We let the outdoor response to the previous completed Downtown station hour vary with east-west and north-south position. Both interactions use target coordinates and a station reading matched by target time. Each forward fold fitted its coefficients using earlier development dates. The seven reserved dates were excluded. The baseline matched the saved scores on every fold.
+
+Mean daily outdoor RMSE rose from 2.908 to 3.209 over 13 dates. The gradient improved six dates. Across all labelled cells mean daily RMSE rose from 2.987 to 3.285. Drop the spatial gradient. The earlier nonlinear station candidate scored 2.855 outdoors on these dates. On December 3 the course main tree still contained only data/train.csv under data. [Daily comparisons](station_gradient_scores.csv)
