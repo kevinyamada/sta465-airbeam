@@ -113,3 +113,9 @@ Mean daily RMSE across 13 labelled dates was effectively tied (2.98734 versus 2.
 We added two indicators for unknown-setting rows using the existing campus footprint map. One marked coordinates inside a building outline and the other marked coordinates near an edge. Both were map features only. Setting labels stayed as recorded. Each fold used only earlier development dates and reproduced the previous baseline scores. The seven benchmark dates were excluded.
 
 On 5,601 unknown-setting cells over 14 dates, mean daily RMSE rose from 5.214 to 5.307. On 2,544 labelled cells it moved from 2.987 to 2.983, including an outdoor change from 2.908 to 2.900. The small labelled gain and higher unknown-setting error support keeping the previous model. The December 3 course tree listed only train.csv under data. [Daily scores](unknown_footprint_scores.csv)
+
+## Does the missing-setting adjustment transfer to unobserved campus areas?
+
+For each target date and 250 m square, both models trained only on earlier development dates and excluded the square plus a 100 m margin on each side. Each labelled observation received one prediction. We verified the same date and subset counts as the earlier chronological comparison. This tests transfer across locations within previously explored development dates. The seven benchmark dates stayed out of the experiment.
+
+Mean daily RMSE across 2,544 labelled cells fell from 4.389 to 3.541 with the missing-setting adjustment. It improved 12 of 13 dates. Outdoor RMSE fell from 3.721 to 3.239 with improvement on ten dates. Absolute errors were higher than under ordinary chronological validation, where earlier observations could be nearby. The December 3 course tree still listed only train.csv under data. [Daily results](spatial_transfer_scores.csv)
