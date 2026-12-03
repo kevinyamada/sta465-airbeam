@@ -131,3 +131,9 @@ Mean daily RMSE was 3.371 for the original model, 3.189 for excluding unknown-se
 We averaged the two models' individual predictions with equal weights fixed before scoring. One model used only labelled training rows and the other retained rows with unknown setting using separate coefficients. On the same 13 development dates and 2,544 labelled cells, we reproduced each component's daily scores both with ordinary forward training and after excluding the previous two calendar days. The seven benchmark dates stayed outside this comparison.
 
 Under ordinary forward training the blend scored 2.996 mean daily RMSE versus 2.987 for the adjusted model and 3.029 for exclusion. With the two-day gap the blend scored 3.177 versus 3.192 and 3.189. Outdoor blend scores were 2.915 and 3.108 respectively. The improvement under the gap was small and the two checks used the same target observations. Keep the blend as a sensitivity result. The December 3 course tree listed only train.csv under data. [Daily scores](setting_blend_scores.csv)
+
+## Does reducing the influence of high PM readings improve predictions?
+
+We trained the missing-setting adjusted ridge on the square root of PM and squared its predictions. A second variant added the training residual variance on the square-root scale for the reported setting. Both used the same predictors and penalties as direct PM regression. Each fold used earlier development dates, and the direct model reproduced its previous scores. The seven benchmark dates were excluded.
+
+Across 13 dates and 2,544 labelled cells, direct regression scored 2.987 mean daily RMSE. The square-root fit scored 3.413 and the variance correction scored 3.423. Outdoor RMSE rose from 2.908 to 3.311 for both variants. Keep direct PM regression. The December 3 course tree contained only train.csv under data. [Daily scores](sqrt_response_scores.csv)
