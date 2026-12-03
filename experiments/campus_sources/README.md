@@ -137,3 +137,9 @@ Under ordinary forward training the blend scored 2.996 mean daily RMSE versus 2.
 We trained the missing-setting adjusted ridge on the square root of PM and squared its predictions. A second variant added the training residual variance on the square-root scale for the reported setting. Both used the same predictors and penalties as direct PM regression. Each fold used earlier development dates, and the direct model reproduced its previous scores. The seven benchmark dates were excluded.
 
 Across 13 dates and 2,544 labelled cells, direct regression scored 2.987 mean daily RMSE. The square-root fit scored 3.413 and the variance correction scored 3.423. Outdoor RMSE rose from 2.908 to 3.311 for both variants. Keep direct PM regression. The December 3 course tree contained only train.csv under data. [Daily scores](sqrt_response_scores.csv)
+
+## Does overnight Downtown PM improve daytime outdoor predictions?
+
+We tested whether the difference between overnight Downtown PM and the previous completed hour helps predict outdoor walks. The overnight median required at least four readings from midnight through 05:59 Toronto time and was used only from 06:00 onward. Each fold learned the coefficient from earlier development dates. All 2,271 outdoor evaluation cells were eligible. The seven benchmark dates were excluded.
+
+Across 13 development dates, mean daily outdoor RMSE rose from 2.908 to 3.401. Overall RMSE rose from 2.987 to 3.377 across 2,544 labelled cells. Retain the previous-hour model. The December 3 course tree still listed only train.csv under data. [Daily scores](overnight_background_scores.csv)
