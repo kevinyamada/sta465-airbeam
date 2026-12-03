@@ -119,3 +119,9 @@ On 5,601 unknown-setting cells over 14 dates, mean daily RMSE rose from 5.214 to
 For each target date and 250 m square, both models trained only on earlier development dates and excluded the square plus a 100 m margin on each side. Each labelled observation received one prediction. We verified the same date and subset counts as the earlier chronological comparison. This tests transfer across locations within previously explored development dates. The seven benchmark dates stayed out of the experiment.
 
 Mean daily RMSE across 2,544 labelled cells fell from 4.389 to 3.541 with the missing-setting adjustment. It improved 12 of 13 dates. Outdoor RMSE fell from 3.721 to 3.239 with improvement on ten dates. Absolute errors were higher than under ordinary chronological validation, where earlier observations could be nearby. The December 3 course tree still listed only train.csv under data. [Daily results](spatial_transfer_scores.csv)
+
+## Does the missing-setting adjustment still help after a two-day training gap?
+
+For each of 13 prediction dates we excluded the two preceding calendar days from AirBeam training and used only older development observations. Previous-hour public station readings remained available at prediction time. The three strategies shared the same 2,544 labelled validation cells. The saved table includes each fold's last training timestamp. The seven benchmark dates were excluded.
+
+Mean daily RMSE was 3.371 for the original model, 3.189 for excluding unknown-setting training rows, and 3.192 for keeping them with separate coefficients. Outdoor scores were 3.219, 3.118 and 3.124 respectively. Separate coefficients beat exclusion on five of 13 dates. Both approaches improved on the original mean, but the small advantage of keeping unknown-setting rows in ordinary forward validation disappeared with the gap. The December 3 course tree contained only train.csv under data. [Daily results](temporal_gap_scores.csv)
