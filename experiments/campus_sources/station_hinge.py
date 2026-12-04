@@ -7,11 +7,13 @@ from setting_pooling import DEV, HERE, design, fit, load_rows
 from temporal_gap import adjusted_predictions
 
 
-def run():
+def run(gap_days=0):
     rows = load_rows(DEV)
     records = []
     for day in sorted(DEV)[7:]:
-        train = rows.loc[rows.date < day]
+        cutoff = pd.Timestamp(day) - pd.Timedelta(days=gap_days)
+        train = rows.loc[rows.time < cutoff]
+        assert train.time.max() < cutoff
         test = rows.loc[rows.date.eq(day) & rows.setting.isin(["Indoor","Outdoor"])]
         if test.empty:
             continue
@@ -39,11 +41,15 @@ def run():
                                     original=np.sqrt(np.mean((original[mask]-truth)**2)),
                                     hinge=np.sqrt(np.mean((updated[mask]-truth)**2))))
     scores = pd.DataFrame(records)
-    ref = pd.read_csv(HERE / "overnight_background_scores.csv")
+    reference = "temporal_gap_scores.csv" if gap_days else "overnight_background_scores.csv"
+    comparison = "adjusted" if gap_days else "baseline"
+    ref = pd.read_csv(HERE / reference)[["day", "subset", "cells", comparison]]
     paired = scores.merge(ref, on=["day","subset","cells"], validate="one_to_one")
     assert len(paired) == len(scores) == len(ref)
-    np.testing.assert_allclose(paired.original, paired.baseline)
-    scores.to_csv(HERE / "station_hinge_scores.csv", index=False)
+    np.testing.assert_allclose(paired.original, paired[comparison])
+    filename = f"station_hinge_gap{gap_days}_scores.csv" if gap_days else "station_hinge_scores.csv"
+    scores.to_csv(HERE / filename, index=False)
+    print(scores.assign(win=scores.hinge < scores.original).groupby("subset").win.sum())
     print(scores.groupby("subset").agg(dict(original="mean", hinge="mean", above="sum")))
 
 

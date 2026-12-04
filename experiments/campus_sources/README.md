@@ -155,3 +155,9 @@ Mean daily RMSE fell from 2.9873 to 2.9541 across settings and from 2.9082 to 2.
 We let the outdoor response to the previous completed Downtown station hour vary with east-west and north-south position. Both interactions use target coordinates and a station reading matched by target time. Each forward fold fitted its coefficients using earlier development dates. The seven reserved dates were excluded. The baseline matched the saved scores on every fold.
 
 Mean daily outdoor RMSE rose from 2.908 to 3.209 over 13 dates. The gradient improved six dates. Across all labelled cells mean daily RMSE rose from 2.987 to 3.285. Drop the spatial gradient. The earlier nonlinear station candidate scored 2.855 outdoors on these dates. On December 3 the course main tree still contained only data/train.csv under data. [Daily comparisons](station_gradient_scores.csv)
+
+## Does the nonlinear station response still help after two unsampled days?
+
+For each of the same 13 development dates, we withheld the preceding two calendar days from training and refitted both models on the remaining earlier dates. The nonlinear model used the same upper-quartile rule as before. Its threshold came exclusively from the available training hours. The seven reserved dates stayed out. The baseline reproduced the earlier two-day-gap scores on every date and subset.
+
+Mean daily outdoor RMSE fell from 3.124 to 3.083, improving on six dates. Across labelled cells it fell from 3.192 to 3.172. The average gain persisted under the gap, but the evaluation reuses the same target dates, so this is a sensitivity check. Keep the nonlinear response as a candidate. The course main tree still listed only train.csv under data on December 3. [Daily scores](station_hinge_gap2_scores.csv)
