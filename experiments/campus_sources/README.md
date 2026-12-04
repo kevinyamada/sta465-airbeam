@@ -167,3 +167,9 @@ Mean daily outdoor RMSE fell from 3.124 to 3.083, improving on six dates. Across
 We gave each earlier date equal total weight in the adjusted ridge fit, keeping the sum of weights equal to the training row count. This tests whether heavily sampled days dominate the fit. Predictors and ridge penalties were identical. The unweighted model reproduced the saved daily baseline on all 13 development dates for both training schedules. The seven reserved dates stayed outside the experiment.
 
 Mean daily outdoor RMSE rose from 2.908 to 3.164 with ordinary forward training and from 3.124 to 3.427 with a two-day gap. Across labelled cells the corresponding scores rose from 2.987 to 3.274 and from 3.192 to 3.484. Retain equal weight per training cell. On December 3, the course repository still listed only train.csv in its data directory. [Daily comparisons](equal_date_fit_scores.csv)
+
+## How much does the nonlinear station gain depend on individual evaluation dates?
+
+We rescored the fixed forward predictions with each of the 13 development dates omitted in turn. We also pooled squared errors across all evaluated cells before taking the square root, to check the result when each cell receives equal weight. These are sensitivity checks on the existing dates. Neither model was refitted and the seven reserved dates stayed outside the analysis.
+
+With all 2,271 outdoor cells, pooled RMSE fell from 3.367 to 3.353 under ordinary forward training and from 3.795 to 3.780 with the two-day training gap. In both schedules the daily-average advantage survived 12 of 13 omissions, reversing when November 2 was omitted. The pooled advantage survived 11 of 13 omissions. Omitting October 5 produced the largest reversal on the pooled metric. Keep the nonlinear response exploratory. The course main tree showed only data/train.csv on December 4. [Scores by omitted date](hinge_influence_scores.csv)
