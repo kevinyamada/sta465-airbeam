@@ -7,7 +7,7 @@ from setting_pooling import DEV, HERE, design, fit, load_rows
 from date_ensemble import score_rows
 
 
-def adjusted_predictions(train, target):
+def adjusted_predictions(train, target, sample_weight=None):
     pred = np.full(len(target), np.nan)
     for covered, spec in [(True, "station_spatial"), (False, "spatial")]:
         take = target.background.notna().to_numpy() == covered
@@ -15,7 +15,7 @@ def adjusted_predictions(train, target):
             model = fit(train, spec)
             fill = model["background_fill"]
             x = design(train, spec, fill, False)
-            reg = Ridge(alpha=model["alpha"], solver="cholesky").fit(x, train.pm)
+            reg = Ridge(alpha=model["alpha"], solver="cholesky").fit(x, train.pm, sample_weight=sample_weight)
             xt = design(target.loc[take], spec, fill, False)
             pred[take] = np.maximum(0, reg.predict(xt))
     assert np.isfinite(pred).all()
