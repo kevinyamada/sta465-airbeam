@@ -15,7 +15,7 @@ from temporal_gap import adjusted_predictions
 from date_ensemble import score_rows
 
 
-def local_adjustment(train, target):
+def local_components(train, target):
     # Fit only past training responses. Remove the observed training hour's mean residual
     # so an unusually smoky hour cannot by itself create a permanent hotspot.
     past = train.loc[train.setting.isin(["Indoor", "Outdoor"])].copy()
@@ -25,6 +25,7 @@ def local_adjustment(train, target):
         residual=("residual","mean"), lon=("lon","mean"), lat=("lat","mean"))
     correction = pd.Series(0.0, index=target.index)
     support = pd.Series(0.0, index=target.index)
+    days_nearby = pd.Series(0, index=target.index, dtype=int)
     for (setting, _), day in cells.groupby(["setting","date"]):
         part = target.loc[target.setting.eq(setting)]
         if part.empty:
@@ -36,7 +37,13 @@ def local_adjustment(train, target):
         ids = part.index[covered]
         correction.loc[ids] += weights * day.residual.to_numpy()[idx[covered]]
         support.loc[ids] += weights
-    return (correction/(3+support)).to_numpy()
+        days_nearby.loc[ids] += 1
+    return (correction/(3+support)).to_numpy(), days_nearby.to_numpy()
+
+
+def local_adjustment(train, target):
+    correction, _ = local_components(train, target)
+    return correction
 
 
 def predict_models(train, test, factors, names):

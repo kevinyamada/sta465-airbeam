@@ -48,3 +48,16 @@ The verification ran this CSV entry point on shuffled inputs, a duplicated input
 Run the Python commands in a Windows VS Code integrated terminal at the repo root. Install requirements.txt and run src/prepare.py if the local campus cell cache is missing. Run discovery_audit.py, clock_audit.py, then screen.py factor_screen, screen.py factor_confirm and verify_local.py from experiments/factor_screen. The checked-in gas snapshot avoids network requests for replay. public_gases.py rebuilds that snapshot when absent.
 
 For the next study, measure how often the fixed local correction has support on an unfamiliar route and how it behaves as prior nearby visits become sparse. Use discovery dates or genuinely new public training days for model choices. Keep the November confirmation and seven reserved benchmark dates out of further selection.
+
+## How much does an unfamiliar campus route reduce the local correction?
+
+On seven October discovery dates, we held out each target's entire 250 m square from all earlier training data and refitted both models. Earlier observations in neighbouring squares could still contribute within the fixed 75 m radius. We replayed the ordinary route predictions first and reproduced the saved daily and raw-reading scores for both models. The same 1,991 labelled cells were scored in both scenarios. All settings, dates and tuning parameters followed the frozen scorer.
+
+| October discovery check | Cells with a prior nearby date in the same setting | Baseline daily RMSE | Local daily RMSE | Baseline raw-reading RMSE | Local raw-reading RMSE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Earlier walks available | 1,825 / 1,991 | 3.146 | 3.078 | 3.858 | 3.735 |
+| Target square withheld from training | 1,103 / 1,991 | 3.286 | 3.248 | 3.818 | 3.767 |
+
+With the square withheld, 888 cells had zero support and exactly reproduced the baseline prediction. Among 331 cells with only one supporting date, raw-reading RMSE rose from 2.570 to 2.621. Among 772 with at least two dates, it fell from 4.359 to 4.217. Those groups contain different walks, so these comparisons do not establish the effect of adding a visit. Indoor support fell from 119 of 180 cells to 77; outdoor support fell from 1,706 of 1,811 to 1,026. The current rule still reduced overall error on this spatial stress test, with a smaller gain than on ordinary routes. Keep the frozen scorer. November confirmation and the seven reserved dates were excluded.
+
+Run python experiments/factor_screen/route_support.py to reproduce the [daily comparisons](route_support_days.csv) and [support breakdown](route_support_summary.csv). The December 4 course repository check still found only data/train.csv and no release assets. When target coordinates arrive, measure support directly on those inputs to estimate how much of the route can use the local correction. Before release, a useful independent question is whether neighbourhood-level map characteristics can explain residuals at cells with zero support. Use discovery folds with spatial exclusions for that study.
