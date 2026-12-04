@@ -1,0 +1,21 @@
+{
+  "replayed_labelled_cells": 553,
+  "repeated_row_checked": true,
+  "missing_station_prediction_checked": true,
+  "sensitivity": [
+    {
+      "scenario": "november_forward",
+      "days": 6,
+      "wins": 4,
+      "largest_delta_omitting_one": -0.08328081732664447,
+      "smallest_delta_omitting_one": -0.1379297858191168
+    },
+    {
+      "scenario": "november_frozen",
+      "days": 6,
+      "wins": 5,
+      "largest_delta_omitting_one": -0.10208148376945961,
+      "smallest_delta_omitting_one": -0.16331286565209274
+    }
+  ]
+}

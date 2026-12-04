@@ -23,3 +23,28 @@ The local model estimates a location's usual departure from its training hour, i
 The time-zone diagnostic used the exported clock, GPS, temperature and humidity only. An exact clock/GPS match identified 11,686 personally verified UTC rows during discovery, all missing these weather channels. Other labelled outdoor rows provided simultaneous sensor channels and weather under both clock assumptions in only ten distinct hours over six dates. Averaging hourly absolute differences within each day, then averaging days, yielded 8.15 C under Toronto time and 8.32 C under UTC; humidity gave 25.00 and 24.67 percentage points. The two channels preferred different clocks. Retain the documented convention for unverified timestamps. [Clock diagnostic](clock_audit_scores.csv).
 
 Public gas readings were obtained from [Air Quality Ontario nitrogen dioxide](https://www.airqualityontario.com/history/pollutant.php?pol_code=36&stationid=31130) and [ozone](https://www.airqualityontario.com/history/pollutant.php?pol_code=122&stationid=31130). The feature lookup uses the previous completed Toronto hour. The ambiguous autumn clock hour is omitted. The public snapshot is included for replay.
+
+## November check
+
+The shortlist and scoring rules are in commit f72351b. Six of the seven November development dates contained labelled targets, giving 553 cells and 7,566 underlying readings. Both training schedules scored exactly those rows.
+
+| Mean daily RMSE across labelled cells | Original course model | Missing-setting-adjusted baseline | Local correction | Humidity correction |
+| --- | ---: | ---: | ---: | ---: |
+| Train through October 12 only | 3.093 | 2.903 | 2.768 | 2.864 |
+| Add earlier November development dates as they become available | 3.220 | 2.803 | 2.692 | 2.828 |
+
+The local correction reduced mean daily RMSE by 4.7% under frozen training and 3.9% under forward updates relative to the adjusted baseline. It won five of six dates under frozen training and four of six with updates. The average improvement survived omitting any one November date under both schedules. Pooled cell and raw-reading RMSE also improved overall. On indoor cells specifically, raw-reading RMSE rose slightly under both schedules. Humidity gave mixed results. Keep the local correction as the leading research candidate. These are previously explored development dates, with only three November dates containing indoor observations. [Results by setting](factor_confirm_summary.csv), [paired daily scores](factor_confirm_days.csv) and [CSV replay](local_verification.json).
+
+The private candidate scorer uses only prior development dates. It assigns zero local correction where earlier walks provide no nearby observations in that setting. Use the documented target time zone for offset-free strings. To score a file from the repository root, run:
+
+~~~powershell
+python experiments/factor_screen/score_local.py targets.csv local_predictions.csv --refresh-station
+~~~
+
+The verification ran this CSV entry point on shuffled inputs, a duplicated input and an additional timestamp without a cached station reading. It preserved row order and reproduced every daily and setting-specific forward score. No official prediction file was created. The [course main tree](https://github.com/yovnajunglee/AirBeam-Fall2026/tree/main/data) contained only train.csv on December 4, and GitHub listed no release assets.
+
+### Reproduction and next question
+
+Run the Python commands in a Windows VS Code integrated terminal at the repo root. Install requirements.txt and run src/prepare.py if the local campus cell cache is missing. Run discovery_audit.py, clock_audit.py, then screen.py factor_screen, screen.py factor_confirm and verify_local.py from experiments/factor_screen. The checked-in gas snapshot avoids network requests for replay. public_gases.py rebuilds that snapshot when absent.
+
+For the next study, measure how often the fixed local correction has support on an unfamiliar route and how it behaves as prior nearby visits become sparse. Use discovery dates or genuinely new public training days for model choices. Keep the November confirmation and seven reserved benchmark dates out of further selection.
