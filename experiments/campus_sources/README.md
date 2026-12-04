@@ -173,3 +173,9 @@ Mean daily outdoor RMSE rose from 2.908 to 3.164 with ordinary forward training 
 We rescored the fixed forward predictions with each of the 13 development dates omitted in turn. We also pooled squared errors across all evaluated cells before taking the square root, to check the result when each cell receives equal weight. These are sensitivity checks on the existing dates. Neither model was refitted and the seven reserved dates stayed outside the analysis.
 
 With all 2,271 outdoor cells, pooled RMSE fell from 3.367 to 3.353 under ordinary forward training and from 3.795 to 3.780 with the two-day training gap. In both schedules the daily-average advantage survived 12 of 13 omissions, reversing when November 2 was omitted. The pooled advantage survived 11 of 13 omissions. Omitting October 5 produced the largest reversal on the pooled metric. Keep the nonlinear response exploratory. The course main tree showed only data/train.csv on December 4. [Scores by omitted date](hinge_influence_scores.csv)
+
+## Does low wind make proximity to an arterial road more predictive?
+
+We tested outdoor road proximity, previous-hour airport wind speed and their interaction against the original station and spatial model. The low-wind term was 1 / (1 + wind speed / 10). We scored 13 forward development dates and reproduced the original daily scores. The seven reserved dates were excluded.
+
+Outdoor mean daily RMSE was 3.057 for the original, 3.104 with separate wind and road terms, and 3.102 with their interaction. The interaction beat the original on six dates. Drop this proxy. Airport wind and road location do not measure the wind or traffic at the walker. The December 4 course repository contained only train.csv under data. [Daily scores](wind_road_scores.csv)
