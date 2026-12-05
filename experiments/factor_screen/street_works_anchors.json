@@ -1,0 +1,86 @@
+{
+  "source": "https://gis.toronto.ca/arcgis/rest/services/cot_geospatial/FeatureServer/19/query",
+  "query": {
+    "where": "1=1",
+    "geometry": "-79.397,43.650,-79.377,43.663",
+    "geometryType": "esriGeometryEnvelope",
+    "inSR": 4326,
+    "outSR": 4326,
+    "spatialRel": "esriSpatialRelIntersects",
+    "returnGeometry": "true",
+    "f": "json",
+    "outFields": "INTERSECTION_ID,INTERSECTION_DESC,DATE_EFFECTIVE,DATE_EXPIRY"
+  },
+  "anchors": {
+    "University Ave / Armoury St": [
+      {
+        "intersection_id": 13466234,
+        "name": "University Ave / Armoury St",
+        "lon": -79.38757480294137,
+        "lat": 43.653095874660885,
+        "effective_ms": 1667840190000,
+        "expiry_ms": 32503698000000
+      }
+    ],
+    "University Ave / Dundas St": [
+      {
+        "intersection_id": 13465980,
+        "name": "University Ave / Dundas St W",
+        "lon": -79.3883220103037,
+        "lat": 43.65481039302352,
+        "effective_ms": 1734533035000,
+        "expiry_ms": 32503698000000
+      }
+    ],
+    "University Ave / Elm St": [
+      {
+        "intersection_id": 13465733,
+        "name": "University Ave / Elm St",
+        "lon": -79.38895559672193,
+        "lat": 43.65632319241894,
+        "effective_ms": 1708612136000,
+        "expiry_ms": 32503698000000
+      }
+    ],
+    "University Ave / Gerrard St": [
+      {
+        "intersection_id": 13465527,
+        "name": "University Ave / Gerrard St W",
+        "lon": -79.38949836020532,
+        "lat": 43.65755287073158,
+        "effective_ms": 1774612651000,
+        "expiry_ms": 32503698000000
+      }
+    ],
+    "University Ave / College St": [
+      {
+        "intersection_id": 13465166,
+        "name": "University Ave / Queen's Park / College St",
+        "lon": -79.3904720343426,
+        "lat": 43.659847216073686,
+        "effective_ms": 1765377292000,
+        "expiry_ms": 32503698000000
+      }
+    ],
+    "College St / Bay St": [
+      {
+        "intersection_id": 13464999,
+        "name": "College St / Bay St",
+        "lon": -79.38585494611334,
+        "lat": 43.660815663389826,
+        "effective_ms": 1229055766000,
+        "expiry_ms": 32503698000000
+      }
+    ],
+    "College St / Yonge St": [
+      {
+        "intersection_id": 13464913,
+        "name": "College St / Yonge St / Carlton St",
+        "lon": -79.38311037054594,
+        "lat": 43.66137181033137,
+        "effective_ms": 1229055766000,
+        "expiry_ms": 32503698000000
+      }
+    ]
+  }
+}

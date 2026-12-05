@@ -31,7 +31,7 @@ def identity_keys(times, longitude, latitude):
     return pd.MultiIndex.from_arrays([times, longitude.round(6), latitude.round(6)])
 
 
-def load_official(days):
+def load_official(days, *, include_outcomes=True):
     allowed = set(days)
     if not allowed or not allowed.issubset(DEV):
         raise ValueError("Requested dates must belong to the established development split")
@@ -61,15 +61,19 @@ def load_official(days):
     meta["date"] = meta.time.dt.strftime("%Y-%m-%d")
     selected = meta.date.isin(allowed).to_numpy()
     rows = meta.loc[selected].copy()
+    rows.index.name = "course_row"
+    if set(rows.date) != allowed:
+        raise ValueError("Missing requested development dates")
+    if not include_outcomes:
+        return rows
     # Read responses only for selected development rows, after identity and eligibility are fixed.
     skip = np.flatnonzero(~selected) + 1  # CSV line 0 is the header
     outcome = pd.read_csv(io.BytesIO(raw), usecols=["pm2_5"], skiprows=skip)
-    if len(outcome) != len(rows) or set(rows.date) != allowed:
+    if len(outcome) != len(rows):
         raise ValueError("The metadata and selected outcome rows do not align")
     rows["pm"] = outcome.pm2_5.to_numpy()
     if not np.isfinite(rows.pm).all() or rows.pm.lt(0).any():
         raise ValueError("Invalid official development response")
-    rows.index.name = "course_row"
     return rows
 
 

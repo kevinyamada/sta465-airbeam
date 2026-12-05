@@ -1,0 +1,18 @@
+[
+  {
+    "radius_m": 100,
+    "projects_visited": 2,
+    "dates_visited": 3,
+    "eligible_projects": 1,
+    "eligible_dates": 3,
+    "meets_support_rule": false
+  },
+  {
+    "radius_m": 150,
+    "projects_visited": 2,
+    "dates_visited": 3,
+    "eligible_projects": 1,
+    "eligible_dates": 3,
+    "meets_support_rule": false
+  }
+]
