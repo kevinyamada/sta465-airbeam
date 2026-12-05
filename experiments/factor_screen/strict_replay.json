@@ -1,0 +1,16 @@
+{
+  "official_discovery_rows_scored": 34388,
+  "duplicate_with_explicit_utc_checked": true,
+  "heldout_sensor_columns_omitted": true,
+  "missing_target_station_checked": true,
+  "methods": {
+    "local": {
+      "replayed_day_setting_scores": 19,
+      "largest_rmse_difference_after_csv_rounding": 1.2199880217167447e-07
+    },
+    "neighbour_average": {
+      "replayed_day_setting_scores": 19,
+      "largest_rmse_difference_after_csv_rounding": 1.2199880217167447e-07
+    }
+  }
+}

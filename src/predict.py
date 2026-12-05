@@ -16,12 +16,17 @@ def find(names,options):
     return next((names[x] for x in options if x in names),None)
 
 
-def parse_rows(raw, timezone="America/Toronto"):
-    names={key(v):v for v in raw.columns}
+def target_columns(columns):
+    names={key(v):v for v in columns}
     lat=find(names,["lat","latitude"]);lon=find(names,["lon","longitude","lng","long"])
     clock=find(names,["timestamp","datetime","datetimelocal","timelocal","timeutc","time"])
     date=find(names,["date","localdate"])
     setting=find(names,["indoor","indoors","indooroutdoor","indoorsoutdoors","setting","environment"])
+    return lat, lon, clock, date, setting
+
+
+def parse_rows(raw, timezone="America/Toronto"):
+    lat, lon, clock, date, setting = target_columns(raw.columns)
     if not (clock and lat and lon):
         raise ValueError("Need a timestamp or date/time, latitude and longitude. Found "+str(list(raw.columns)))
     values=raw[clock].astype(str)
@@ -49,20 +54,25 @@ def parse_rows(raw, timezone="America/Toronto"):
     return d
 
 
-def score(input_path, output_path, model="campus", timezone="America/Toronto", refresh=False, station_path=None, column=None, prediction_fn=predict_pair):
-    if input_path.resolve()==output_path.resolve():
-        raise ValueError("Choose an output path separate from the instructor's file")
-    raw=pd.read_csv(input_path,dtype=str,keep_default_na=False,encoding="utf-8-sig")
-    if raw.empty: raise ValueError("No target rows")
-    d=parse_rows(raw,timezone)
+def station_for_targets(times, station_path=None, refresh=False):
     station=read_station(station_path)
     if refresh:
         from sources import fetch_hours
         from tempfile import TemporaryDirectory
         with TemporaryDirectory() as tmp:
             path=Path(tmp)/"station.csv"
-            fetch_hours((d.time.min()-pd.Timedelta(days=1)).date(),d.time.max().date(),path)
+            fetch_hours((times.min()-pd.Timedelta(days=1)).date(),times.max().date(),path)
             station=read_station(path).combine_first(station)
+    return station
+
+
+def score(input_path, output_path, model="campus", timezone="America/Toronto", refresh=False, station_path=None, column=None, prediction_fn=predict_pair):
+    if input_path.resolve()==output_path.resolve():
+        raise ValueError("Choose an output path separate from the instructor's file")
+    raw=pd.read_csv(input_path,dtype=str,keep_default_na=False,encoding="utf-8-sig")
+    if raw.empty: raise ValueError("No target rows")
+    d=parse_rows(raw,timezone)
+    station=station_for_targets(d.time, station_path, refresh)
     d=add_station(d,station)
     bundle=json.loads((MODELS/f"{model}.json").read_text(encoding="utf-8"))
     values,used=prediction_fn(bundle,d)

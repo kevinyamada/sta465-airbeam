@@ -1,5 +1,7 @@
 # Campus PM2.5 factor screen
 
+For current private predictions, use the [strict scorer and validation results](#private-target-scoring).
+
 The official course repository contains training observations as of December 4, 2026. The assignment gives the instructor's prediction inputs as date/time, GPS and indoor/outdoor setting. This study uses observed setting, map layers and independently measured public hours. Sensor channels from the walks are reserved for diagnostics.
 
 ## Discovery and decision rule
@@ -61,3 +63,33 @@ On seven October discovery dates, we held out each target's entire 250 m square 
 With the square withheld, 888 cells had zero support and exactly reproduced the baseline prediction. Among 331 cells with only one supporting date, raw-reading RMSE rose from 2.570 to 2.621. Among 772 with at least two dates, it fell from 4.359 to 4.217. Those groups contain different walks, so these comparisons do not establish the effect of adding a visit. Indoor support fell from 119 of 180 cells to 77; outdoor support fell from 1,706 of 1,811 to 1,026. The current rule still reduced overall error on this spatial stress test, with a smaller gain than on ordinary routes. Keep the frozen scorer. November confirmation and the seven reserved dates were excluded.
 
 Run python experiments/factor_screen/route_support.py to reproduce the [daily comparisons](route_support_days.csv) and [support breakdown](route_support_summary.csv). The December 4 course repository check still found only data/train.csv and no release assets. When target coordinates arrive, measure support directly on those inputs to estimate how much of the route can use the local correction. Before release, a useful independent question is whether neighbourhood-level map characteristics can explain residuals at cells with zero support. Use discovery folds with spatial exclusions for that study.
+
+## Strict forward replay on individual readings
+
+The [protocol locked in d077a2d](strict_protocol.md) fixes two alternatives, the scoring rule and the extra one-day gap. The earlier preparation used PM2.5 to help identify duplicate records and drew a campus boundary from all class coordinates to admit seven additional personal readings. The strict replay starts from the pinned official rows only. A unique timestamp and GPS match identifies all 11,686 known class readings from Kevin's nine sessions without referring to PM. His reported outdoor setting fills missing labels on those matches. The course file lacks session IDs for the other participants. Their exported clocks retain the documented Toronto-time assumption. [Source preparation](strict_data.py)
+
+Each fit uses complete earlier dates from the original discovery list. Only the four instructor fields reach the prediction function. The independent station contributes the previous completed Toronto hour, with the fill and all fitted terms estimated on training history. All 34,388 evaluation readings had a matching earlier station hour in the archived snapshot. Truncating the station table before each target hour reproduced every lookup. Publication and revision timestamps are unavailable in that archive. [Fold boundaries and leakage checks](strict_folds.csv)
+
+| Mean daily RMSE on raw readings | Local reference | Average of nearby points on each earlier day | Training-hour intercepts |
+| --- | ---: | ---: | ---: |
+| Train through the preceding day | 2.9705 | 2.9547 | 3.1550 |
+| Also exclude the preceding calendar day | 2.9798 | 2.9670 | 3.2256 |
+
+The nearby-point average improved six of seven dates under each schedule. Pooled reading RMSE fell from 3.7347 to 3.7169 and from 3.7384 to 3.7232 respectively. The average daily gain survived leaving out any one date under either schedule. The hourly-intercept alternative reduced pooled error but raised mean daily error under both schedules, so it missed the predeclared rule. The folds use the same seven previously studied October dates. The candidate qualifies for evaluation on fresh days. The original local rule remains the reference. [Daily results](strict_days.csv) and [setting-specific summaries](strict_summary.csv)
+
+For each of the 14 fits, setting all outcomes at or after the training cutoff to an impossible value and shuffling the target rows changed predictions by at most 4e-15. The smallest observed training-to-target separation was 9.17 hours in the ordinary folds and 34.74 hours with the extra day excluded. Known session IDs never crossed a fold. The September–October discovery dates were the only dates scored. The historical cell-centroid metric weights space and time differently from this raw-row replay. [Executable evaluation](strict_forward.py)
+
+On the separate 250 m tile holdout, 785 outdoor cells lacked earlier nearby observations in the same setting. All 785 had both map descriptors. Adding the road-and-building fallback raised their mean daily cell RMSE from 2.9894 to 3.0244. Across all 1,991 cells it raised mean daily cell RMSE from 3.2475 to 3.2600. Keep the baseline fallback at unsupported locations. [Map experiment](map_transfer.py) and [paired results](map_transfer_days.csv)
+
+### Private target scoring
+
+Use the strict CSV entry point for new targets. It reads only identifiers and the recognized target time, GPS and setting columns. The default uses the original local correction on strict official history. To produce a separately named research prediction, choose the fixed nearby-point average. The course GitHub main tree and releases still contained only the training table as a data file on December 4, Toronto time.
+
+~~~powershell
+python experiments/factor_screen/score_strict.py targets.csv private_local.csv --refresh-station
+python experiments/factor_screen/score_strict.py targets.csv private_average.csv --method neighbour_average --refresh-station
+~~~
+
+Both methods replayed all 34,388 October target rows through the CSV entry point and reproduced the 19 daily and setting-specific error scores to within 0.000001. The replay checked shuffled identifiers, a duplicate expressed in UTC, decoy sensor columns and an unavailable public station hour. To reproduce, run strict_forward.py, map_transfer.py and verify_strict.py from this directory in the Windows VS Code integrated terminal. The source clone belongs in data/source or the sibling project location documented in strict_data.py. [CSV replay evidence](strict_replay.json)
+
+The next sensitivity check will compare only the unmodified reference and nearby-point average on raw discovery targets after excluding each target's full 250 m square from all earlier official observations. Reuse the ordinary forward cutoff, report daily and pooled reading errors and retain both models regardless of the result. This measures transfer to unfamiliar routes on the existing discovery dates.
