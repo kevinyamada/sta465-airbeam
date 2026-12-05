@@ -1,0 +1,51 @@
+{
+  "months": [
+    {
+      "site": "waterfront",
+      "station_id": 48549,
+      "station_name": "TORONTO CITY CENTRE",
+      "climate_id": "6158359",
+      "latitude": 43.63,
+      "longitude": -79.4,
+      "month": "2026-09",
+      "url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=48549&Year=2026&Month=9&Day=1&timeframe=1&time=LST&submit=Download+Data",
+      "sha256": "03086951aa3de5b69e232312326041542c93defaccd30f82e1040be7f002a4ef"
+    },
+    {
+      "site": "waterfront",
+      "station_id": 48549,
+      "station_name": "TORONTO CITY CENTRE",
+      "climate_id": "6158359",
+      "latitude": 43.63,
+      "longitude": -79.4,
+      "month": "2026-10",
+      "url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=48549&Year=2026&Month=10&Day=1&timeframe=1&time=LST&submit=Download+Data",
+      "sha256": "ec629dcd5f97d18658d96f7964893170410726d2325fd47cff3a50585f940f7f"
+    },
+    {
+      "site": "inland",
+      "station_id": 51459,
+      "station_name": "TORONTO INTL A",
+      "climate_id": "6158731",
+      "latitude": 43.68,
+      "longitude": -79.63,
+      "month": "2026-09",
+      "url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=51459&Year=2026&Month=9&Day=1&timeframe=1&time=LST&submit=Download+Data",
+      "sha256": "84ce17f57d09da32f360d223255a2cf800990d19b531246ce946a8591922a317"
+    },
+    {
+      "site": "inland",
+      "station_id": 51459,
+      "station_name": "TORONTO INTL A",
+      "climate_id": "6158731",
+      "latitude": 43.68,
+      "longitude": -79.63,
+      "month": "2026-10",
+      "url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=51459&Year=2026&Month=10&Day=1&timeframe=1&time=LST&submit=Download+Data",
+      "sha256": "2efc95a85c49bbe9d32f899519f0b0b0588bce7026c4446c7d1e534846714260"
+    }
+  ],
+  "paired_hours": 379,
+  "city_cache_hours": 379,
+  "city_cache_max_absolute_difference": 0.0
+}
