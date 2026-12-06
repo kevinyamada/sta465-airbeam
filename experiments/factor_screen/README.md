@@ -186,3 +186,20 @@ All 37 outdoor evaluation hours had both forecasts. The largest absolute predict
 A nearby training point can change abruptly when a target moves a few metres. The two existing estimators differ in how they average earlier observations. Test a single alternative that instead averages five predictions of the frozen local model. For an outdoor target, use its observed location plus four positions 15 m north, south, east and west in the project's fixed campus coordinates. Give the positions equal weight. Preserve the original timestamp and setting and keep each indoor prediction at the original local estimate. The 15 m distance defines a sensitivity experiment. The course file supplies no device-specific GPS accuracy estimate.
 
 Compare this candidate with both frozen predictors at their original target coordinates on all labelled raw discovery readings. Use the ordinary and extra-day-gap schedules. Reproduce both reference scores first, preserve row identities across shifts and repeat with shuffled targets and poisoned future PM readings. Report indoor and outdoor results separately. The candidate must lower mean daily and pooled RMSE against both references on both schedules, and its ordinary daily advantage over each must survive omitting any one date. If it clears those conditions, repeat the fixed comparison with the original target's entire 250 m square excluded from training. Use no alternate distance, direction or weight and no November or reserved dates.
+
+### Earlier nearby observations still gave the lowest error
+
+Averaging five possible GPS positions improved the single-position estimate on each of the seven October discovery dates under both forward schedules. The existing average of nearby training points still had lower error on five of seven dates under each schedule. It also had the lowest error when scoring the 29,126 outdoor readings alone. The comparison covered 34,388 labelled readings in total. [Results by setting](gps_average_comparison.csv) · [Results by date](gps_average_days.csv).
+
+| Forward validation | Error (µg/m³) | Single position | Five GPS positions | Nearby training points |
+| --- | --- | ---: | ---: | ---: |
+| Earlier dates | Mean daily RMSE | 2.9705 | 2.9657 | 2.9547 |
+| Earlier dates | Pooled RMSE | 3.7347 | 3.7314 | 3.7169 |
+| Extra day withheld | Mean daily RMSE | 2.9798 | 2.9745 | 2.9670 |
+| Extra day withheld | Pooled RMSE | 3.7384 | 3.7343 | 3.7232 |
+
+Both references reproduced the saved daily scores within 0.000000001 µg/m³. No known session crossed a training cutoff. Shuffling the target rows and replacing every PM reading at or after each cutoff with a sentinel value changed predictions by less than 4 × 10⁻¹⁵ µg/m³ across all 14 fits. The five-position model missed the pre-specified threshold for the spatial test. These are repeatedly studied discovery dates. From the repository root, run `python experiments/factor_screen/gps_average.py` to reproduce the comparison. [Evaluation code](gps_average.py) · [Fold checks](gps_average_folds.csv) · [Decision](gps_average_gate.json).
+
+### Was a forecast of total surface PM2.5 available for campus?
+
+An operational forecast of total PM2.5 could capture pollution changes from sources other than wildfire smoke. Before opening any class PM outcomes, check whether NOAA's archived air-quality forecasts actually cover the Toronto campus. Use one fixed run initialized on the previous calendar day. Verify units, a valid campus grid value, and an archive publication timestamp earlier than the target. Count coverage across the same 37 outdoor hours. Proceed to design a model comparison only if at least 34 hours across six or more dates have verified forecasts. Campus coverage and historical availability still need verification. [NOAA operational air-quality guidance](https://www.weather.gov/sti/stimodeling_airquality_faq).

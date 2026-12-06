@@ -1,0 +1,6 @@
+{
+  "beats_both_daily": false,
+  "beats_both_pooled": false,
+  "survives_ordinary_omissions": false,
+  "passed": false
+}
