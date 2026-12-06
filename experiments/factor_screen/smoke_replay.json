@@ -1,0 +1,40 @@
+{
+  "gate": {
+    "outdoor_hours": 37,
+    "paired_hours": 37,
+    "hours_changing_by_one": 0,
+    "dates_changing_by_one": 0,
+    "passed": false
+  },
+  "requests_for_pm": 0,
+  "data_reads": [
+    {
+      "dates": [
+        "2026-10-05",
+        "2026-10-06",
+        "2026-10-07",
+        "2026-10-08",
+        "2026-10-09",
+        "2026-10-10",
+        "2026-10-12"
+      ],
+      "outcomes": false
+    }
+  ],
+  "replayed_files": [
+    "smoke_coverage.csv",
+    "smoke_gate.json"
+  ],
+  "fresh_archive_checks": [
+    {
+      "field": "HPBL",
+      "forecast_utc": "2026-10-09T20:00:00+00:00",
+      "digest": "764e1553d7859691c56b26ef3839218a2769e59d27e7cd39d684a02990b856c8"
+    },
+    {
+      "field": "MASSDEN",
+      "forecast_utc": "2026-10-09T21:00:00+00:00",
+      "digest": "ea4c34da23d2cbad2d59649e97c8b789705ffc50c84d61e583cb5a8c1003802d"
+    }
+  ]
+}
