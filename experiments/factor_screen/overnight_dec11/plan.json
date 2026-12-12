@@ -1,0 +1,1371 @@
+{
+  "profiles": {
+    "core": [
+      "sin1",
+      "cos1",
+      "sin2",
+      "cos2",
+      "weekend",
+      "indoor",
+      "outdoor",
+      "x",
+      "y",
+      "dt1",
+      "region1",
+      "city1",
+      "out_bg",
+      "in_bg",
+      "dt_missing"
+    ],
+    "regional": [
+      "sin1",
+      "cos1",
+      "sin2",
+      "cos2",
+      "weekend",
+      "indoor",
+      "outdoor",
+      "x",
+      "y",
+      "road",
+      "in_footprint",
+      "near_edge",
+      "dt1",
+      "region1",
+      "city1",
+      "dt_gap",
+      "dt_missing",
+      "region_missing",
+      "city3",
+      "city6",
+      "city12",
+      "city24",
+      "region3",
+      "dt3",
+      "pm_trend",
+      "pm_range",
+      "pm_variation",
+      "east_west",
+      "north_south",
+      "station_count",
+      "out_bg",
+      "in_bg",
+      "out_trend",
+      "out_road",
+      "in_footprint_known"
+    ],
+    "met": [
+      "sin1",
+      "cos1",
+      "sin2",
+      "cos2",
+      "weekend",
+      "indoor",
+      "outdoor",
+      "x",
+      "y",
+      "road",
+      "in_footprint",
+      "near_edge",
+      "dt1",
+      "region1",
+      "city1",
+      "dt_gap",
+      "dt_missing",
+      "region_missing",
+      "city3",
+      "city6",
+      "city12",
+      "city24",
+      "region3",
+      "dt3",
+      "pm_trend",
+      "pm_range",
+      "pm_variation",
+      "east_west",
+      "north_south",
+      "station_count",
+      "out_bg",
+      "in_bg",
+      "out_trend",
+      "out_road",
+      "in_footprint_known",
+      "temp",
+      "rh",
+      "wind",
+      "dew",
+      "pressure",
+      "rain",
+      "wind_e",
+      "wind_n",
+      "temp6",
+      "temp_change",
+      "rh6",
+      "wind6",
+      "pressure_change",
+      "rain6",
+      "dew_depression",
+      "humid_pm",
+      "calm_pm"
+    ],
+    "season": [
+      "sin1",
+      "cos1",
+      "sin2",
+      "cos2",
+      "weekend",
+      "indoor",
+      "outdoor",
+      "x",
+      "y",
+      "road",
+      "in_footprint",
+      "near_edge",
+      "dt1",
+      "region1",
+      "city1",
+      "dt_gap",
+      "dt_missing",
+      "region_missing",
+      "city3",
+      "city6",
+      "city12",
+      "city24",
+      "region3",
+      "dt3",
+      "pm_trend",
+      "pm_range",
+      "pm_variation",
+      "east_west",
+      "north_south",
+      "station_count",
+      "out_bg",
+      "in_bg",
+      "out_trend",
+      "out_road",
+      "in_footprint_known",
+      "weeks",
+      "solar",
+      "heat",
+      "heat_24h",
+      "after_dark",
+      "daylight"
+    ],
+    "temp": [
+      "sin1",
+      "cos1",
+      "sin2",
+      "cos2",
+      "weekend",
+      "indoor",
+      "outdoor",
+      "x",
+      "y",
+      "road",
+      "in_footprint",
+      "near_edge",
+      "dt1",
+      "region1",
+      "city1",
+      "dt_gap",
+      "dt_missing",
+      "region_missing",
+      "city3",
+      "city6",
+      "city12",
+      "city24",
+      "region3",
+      "dt3",
+      "pm_trend",
+      "pm_range",
+      "pm_variation",
+      "east_west",
+      "north_south",
+      "station_count",
+      "out_bg",
+      "in_bg",
+      "out_trend",
+      "out_road",
+      "in_footprint_known",
+      "temp",
+      "temp_change",
+      "dew_depression",
+      "rh",
+      "wind",
+      "rh6"
+    ],
+    "gases": [
+      "sin1",
+      "cos1",
+      "sin2",
+      "cos2",
+      "weekend",
+      "indoor",
+      "outdoor",
+      "x",
+      "y",
+      "road",
+      "in_footprint",
+      "near_edge",
+      "dt1",
+      "region1",
+      "city1",
+      "dt_gap",
+      "dt_missing",
+      "region_missing",
+      "city3",
+      "city6",
+      "city12",
+      "city24",
+      "region3",
+      "dt3",
+      "pm_trend",
+      "pm_range",
+      "pm_variation",
+      "east_west",
+      "north_south",
+      "station_count",
+      "out_bg",
+      "in_bg",
+      "out_trend",
+      "out_road",
+      "in_footprint_known",
+      "no2",
+      "ozone",
+      "oxidants",
+      "fresh",
+      "road_no2"
+    ],
+    "streets": [
+      "sin1",
+      "cos1",
+      "sin2",
+      "cos2",
+      "weekend",
+      "indoor",
+      "outdoor",
+      "x",
+      "y",
+      "road",
+      "in_footprint",
+      "near_edge",
+      "dt1",
+      "region1",
+      "city1",
+      "dt_gap",
+      "dt_missing",
+      "region_missing",
+      "city3",
+      "city6",
+      "city12",
+      "city24",
+      "region3",
+      "dt3",
+      "pm_trend",
+      "pm_range",
+      "pm_variation",
+      "east_west",
+      "north_south",
+      "station_count",
+      "out_bg",
+      "in_bg",
+      "out_trend",
+      "out_road",
+      "in_footprint_known",
+      "cover80",
+      "shelter",
+      "food_near",
+      "food_count",
+      "meal",
+      "meal_wind",
+      "vehicle",
+      "rush",
+      "heavy",
+      "road_wind",
+      "corridor",
+      "lunch",
+      "weekday_lunch"
+    ],
+    "physics": [
+      "sin1",
+      "cos1",
+      "sin2",
+      "cos2",
+      "weekend",
+      "indoor",
+      "outdoor",
+      "x",
+      "y",
+      "road",
+      "in_footprint",
+      "near_edge",
+      "dt1",
+      "region1",
+      "city1",
+      "dt_gap",
+      "dt_missing",
+      "region_missing",
+      "city3",
+      "city6",
+      "city12",
+      "city24",
+      "region3",
+      "dt3",
+      "pm_trend",
+      "pm_range",
+      "pm_variation",
+      "east_west",
+      "north_south",
+      "station_count",
+      "out_bg",
+      "in_bg",
+      "out_trend",
+      "out_road",
+      "in_footprint_known",
+      "temp",
+      "rh",
+      "wind",
+      "dew",
+      "pressure",
+      "rain",
+      "wind_e",
+      "wind_n",
+      "temp6",
+      "temp_change",
+      "rh6",
+      "wind6",
+      "pressure_change",
+      "rain6",
+      "dew_depression",
+      "humid_pm",
+      "calm_pm",
+      "moisture",
+      "moisture_pm",
+      "lake",
+      "wind_road",
+      "warming",
+      "rain12",
+      "dry_hours",
+      "station_age",
+      "region_step",
+      "transport",
+      "heat_pm",
+      "humid_buildings"
+    ],
+    "full": [
+      "sin1",
+      "cos1",
+      "sin2",
+      "cos2",
+      "weekend",
+      "indoor",
+      "outdoor",
+      "x",
+      "y",
+      "road",
+      "in_footprint",
+      "near_edge",
+      "dt1",
+      "region1",
+      "city1",
+      "dt_gap",
+      "dt_missing",
+      "region_missing",
+      "city3",
+      "city6",
+      "city12",
+      "city24",
+      "region3",
+      "dt3",
+      "pm_trend",
+      "pm_range",
+      "pm_variation",
+      "east_west",
+      "north_south",
+      "station_count",
+      "out_bg",
+      "in_bg",
+      "out_trend",
+      "out_road",
+      "in_footprint_known",
+      "temp",
+      "rh",
+      "wind",
+      "dew",
+      "pressure",
+      "rain",
+      "wind_e",
+      "wind_n",
+      "temp6",
+      "temp_change",
+      "rh6",
+      "wind6",
+      "pressure_change",
+      "rain6",
+      "dew_depression",
+      "humid_pm",
+      "calm_pm",
+      "weeks",
+      "solar",
+      "heat",
+      "heat_24h",
+      "after_dark",
+      "daylight",
+      "no2",
+      "ozone",
+      "oxidants",
+      "fresh",
+      "road_no2",
+      "cover80",
+      "shelter",
+      "food_near",
+      "food_count",
+      "meal",
+      "meal_wind",
+      "vehicle",
+      "rush",
+      "heavy",
+      "road_wind",
+      "corridor",
+      "lunch",
+      "weekday_lunch",
+      "moisture",
+      "moisture_pm",
+      "lake",
+      "wind_road",
+      "warming",
+      "rain12",
+      "dry_hours",
+      "station_age",
+      "region_step",
+      "transport",
+      "heat_pm",
+      "humid_buildings"
+    ],
+    "spatial": [
+      "sin1",
+      "cos1",
+      "sin2",
+      "cos2",
+      "weekend",
+      "indoor",
+      "outdoor",
+      "x",
+      "y",
+      "road",
+      "in_footprint",
+      "near_edge",
+      "dt1",
+      "region1",
+      "city1",
+      "dt_gap",
+      "dt_missing",
+      "region_missing",
+      "city3",
+      "city6",
+      "city12",
+      "city24",
+      "region3",
+      "dt3",
+      "pm_trend",
+      "pm_range",
+      "pm_variation",
+      "east_west",
+      "north_south",
+      "station_count",
+      "out_bg",
+      "in_bg",
+      "out_trend",
+      "out_road",
+      "in_footprint_known",
+      "rb300_0",
+      "rb300_1",
+      "rb300_2",
+      "rb300_3",
+      "rb300_4",
+      "rb300_5",
+      "rb300_6",
+      "rb300_7",
+      "rb300_8",
+      "rb300_9",
+      "rb300_10",
+      "rb300_11",
+      "rb300_12",
+      "rb300_13",
+      "rb300_14",
+      "rb300_15",
+      "rb300_16",
+      "rb300_17",
+      "rb300_18",
+      "rb300_19",
+      "rb300_20",
+      "rb300_21",
+      "rb300_22",
+      "rb300_23",
+      "rb300_24",
+      "rb300_25",
+      "rb300_26",
+      "rb300_27",
+      "rb300_28",
+      "rb300_29",
+      "rb300_30",
+      "rb300_31",
+      "rb300_32",
+      "rb300_33",
+      "rb300_34",
+      "rb300_35",
+      "rb300_36",
+      "rb300_37",
+      "rb300_38",
+      "rb300_39",
+      "rb300_40",
+      "rb300_41",
+      "rb300_42",
+      "rb300_43",
+      "rb300_44",
+      "rb300_45",
+      "rb300_46",
+      "rb300_47",
+      "rb300_48"
+    ],
+    "resilient": [
+      "sin1",
+      "cos1",
+      "sin2",
+      "cos2",
+      "weekend",
+      "indoor",
+      "outdoor",
+      "x",
+      "y",
+      "road",
+      "in_footprint",
+      "near_edge",
+      "region1",
+      "region3",
+      "east_west",
+      "temp",
+      "wind",
+      "rh",
+      "cover80",
+      "rush",
+      "heat",
+      "solar"
+    ]
+  },
+  "recipes": {
+    "ridge_core_level": [
+      "ridge",
+      "core",
+      "level",
+      "cells"
+    ],
+    "ridge_core_delta": [
+      "ridge",
+      "core",
+      "delta",
+      "cells"
+    ],
+    "boost_core_level": [
+      "boost",
+      "core",
+      "level",
+      "cells"
+    ],
+    "boost_core_delta": [
+      "boost",
+      "core",
+      "delta",
+      "cells"
+    ],
+    "extra_core_level": [
+      "extra",
+      "core",
+      "level",
+      "cells"
+    ],
+    "extra_core_delta": [
+      "extra",
+      "core",
+      "delta",
+      "cells"
+    ],
+    "ridge_regional_level": [
+      "ridge",
+      "regional",
+      "level",
+      "cells"
+    ],
+    "ridge_regional_delta": [
+      "ridge",
+      "regional",
+      "delta",
+      "cells"
+    ],
+    "boost_regional_level": [
+      "boost",
+      "regional",
+      "level",
+      "cells"
+    ],
+    "boost_regional_delta": [
+      "boost",
+      "regional",
+      "delta",
+      "cells"
+    ],
+    "extra_regional_level": [
+      "extra",
+      "regional",
+      "level",
+      "cells"
+    ],
+    "extra_regional_delta": [
+      "extra",
+      "regional",
+      "delta",
+      "cells"
+    ],
+    "ridge_met_level": [
+      "ridge",
+      "met",
+      "level",
+      "cells"
+    ],
+    "ridge_met_delta": [
+      "ridge",
+      "met",
+      "delta",
+      "cells"
+    ],
+    "boost_met_level": [
+      "boost",
+      "met",
+      "level",
+      "cells"
+    ],
+    "boost_met_delta": [
+      "boost",
+      "met",
+      "delta",
+      "cells"
+    ],
+    "extra_met_level": [
+      "extra",
+      "met",
+      "level",
+      "cells"
+    ],
+    "extra_met_delta": [
+      "extra",
+      "met",
+      "delta",
+      "cells"
+    ],
+    "ridge_season_level": [
+      "ridge",
+      "season",
+      "level",
+      "cells"
+    ],
+    "ridge_season_delta": [
+      "ridge",
+      "season",
+      "delta",
+      "cells"
+    ],
+    "boost_season_level": [
+      "boost",
+      "season",
+      "level",
+      "cells"
+    ],
+    "boost_season_delta": [
+      "boost",
+      "season",
+      "delta",
+      "cells"
+    ],
+    "extra_season_level": [
+      "extra",
+      "season",
+      "level",
+      "cells"
+    ],
+    "extra_season_delta": [
+      "extra",
+      "season",
+      "delta",
+      "cells"
+    ],
+    "ridge_temp_level": [
+      "ridge",
+      "temp",
+      "level",
+      "cells"
+    ],
+    "ridge_temp_delta": [
+      "ridge",
+      "temp",
+      "delta",
+      "cells"
+    ],
+    "boost_temp_level": [
+      "boost",
+      "temp",
+      "level",
+      "cells"
+    ],
+    "boost_temp_delta": [
+      "boost",
+      "temp",
+      "delta",
+      "cells"
+    ],
+    "extra_temp_level": [
+      "extra",
+      "temp",
+      "level",
+      "cells"
+    ],
+    "extra_temp_delta": [
+      "extra",
+      "temp",
+      "delta",
+      "cells"
+    ],
+    "ridge_gases_level": [
+      "ridge",
+      "gases",
+      "level",
+      "cells"
+    ],
+    "ridge_gases_delta": [
+      "ridge",
+      "gases",
+      "delta",
+      "cells"
+    ],
+    "boost_gases_level": [
+      "boost",
+      "gases",
+      "level",
+      "cells"
+    ],
+    "boost_gases_delta": [
+      "boost",
+      "gases",
+      "delta",
+      "cells"
+    ],
+    "extra_gases_level": [
+      "extra",
+      "gases",
+      "level",
+      "cells"
+    ],
+    "extra_gases_delta": [
+      "extra",
+      "gases",
+      "delta",
+      "cells"
+    ],
+    "ridge_streets_level": [
+      "ridge",
+      "streets",
+      "level",
+      "cells"
+    ],
+    "ridge_streets_delta": [
+      "ridge",
+      "streets",
+      "delta",
+      "cells"
+    ],
+    "boost_streets_level": [
+      "boost",
+      "streets",
+      "level",
+      "cells"
+    ],
+    "boost_streets_delta": [
+      "boost",
+      "streets",
+      "delta",
+      "cells"
+    ],
+    "extra_streets_level": [
+      "extra",
+      "streets",
+      "level",
+      "cells"
+    ],
+    "extra_streets_delta": [
+      "extra",
+      "streets",
+      "delta",
+      "cells"
+    ],
+    "ridge_physics_level": [
+      "ridge",
+      "physics",
+      "level",
+      "cells"
+    ],
+    "ridge_physics_delta": [
+      "ridge",
+      "physics",
+      "delta",
+      "cells"
+    ],
+    "boost_physics_level": [
+      "boost",
+      "physics",
+      "level",
+      "cells"
+    ],
+    "boost_physics_delta": [
+      "boost",
+      "physics",
+      "delta",
+      "cells"
+    ],
+    "extra_physics_level": [
+      "extra",
+      "physics",
+      "level",
+      "cells"
+    ],
+    "extra_physics_delta": [
+      "extra",
+      "physics",
+      "delta",
+      "cells"
+    ],
+    "ridge_full_level": [
+      "ridge",
+      "full",
+      "level",
+      "cells"
+    ],
+    "ridge_full_delta": [
+      "ridge",
+      "full",
+      "delta",
+      "cells"
+    ],
+    "boost_full_level": [
+      "boost",
+      "full",
+      "level",
+      "cells"
+    ],
+    "boost_full_delta": [
+      "boost",
+      "full",
+      "delta",
+      "cells"
+    ],
+    "extra_full_level": [
+      "extra",
+      "full",
+      "level",
+      "cells"
+    ],
+    "extra_full_delta": [
+      "extra",
+      "full",
+      "delta",
+      "cells"
+    ],
+    "ridge_spatial_level": [
+      "ridge",
+      "spatial",
+      "level",
+      "cells"
+    ],
+    "ridge_spatial_delta": [
+      "ridge",
+      "spatial",
+      "delta",
+      "cells"
+    ],
+    "boost_spatial_level": [
+      "boost",
+      "spatial",
+      "level",
+      "cells"
+    ],
+    "boost_spatial_delta": [
+      "boost",
+      "spatial",
+      "delta",
+      "cells"
+    ],
+    "extra_spatial_level": [
+      "extra",
+      "spatial",
+      "level",
+      "cells"
+    ],
+    "extra_spatial_delta": [
+      "extra",
+      "spatial",
+      "delta",
+      "cells"
+    ],
+    "ridge_resilient_level": [
+      "ridge",
+      "resilient",
+      "level",
+      "cells"
+    ],
+    "ridge_resilient_delta": [
+      "ridge",
+      "resilient",
+      "delta",
+      "cells"
+    ],
+    "boost_resilient_level": [
+      "boost",
+      "resilient",
+      "level",
+      "cells"
+    ],
+    "boost_resilient_delta": [
+      "boost",
+      "resilient",
+      "delta",
+      "cells"
+    ],
+    "extra_resilient_level": [
+      "extra",
+      "resilient",
+      "level",
+      "cells"
+    ],
+    "extra_resilient_delta": [
+      "extra",
+      "resilient",
+      "delta",
+      "cells"
+    ],
+    "forest_core": [
+      "forest",
+      "core",
+      "level",
+      "cells"
+    ],
+    "kernel_core": [
+      "kernel",
+      "core",
+      "level",
+      "cells"
+    ],
+    "knn_core": [
+      "knn",
+      "core",
+      "level",
+      "cells"
+    ],
+    "huber_core": [
+      "huber",
+      "core",
+      "level",
+      "cells"
+    ],
+    "absolute_core": [
+      "absolute",
+      "core",
+      "level",
+      "cells"
+    ],
+    "poisson_core": [
+      "poisson",
+      "core",
+      "level",
+      "cells"
+    ],
+    "ridge_core_hour": [
+      "ridge",
+      "core",
+      "level",
+      "hour"
+    ],
+    "ridge_core_date": [
+      "ridge",
+      "core",
+      "level",
+      "date"
+    ],
+    "ridge_core_labelled": [
+      "ridge",
+      "core",
+      "level",
+      "labelled"
+    ],
+    "ridge_core_split": [
+      "ridge",
+      "core",
+      "level",
+      "split"
+    ],
+    "ridge_core_log": [
+      "ridge",
+      "core",
+      "log",
+      "cells"
+    ],
+    "extra_core_hour": [
+      "extra",
+      "core",
+      "level",
+      "hour"
+    ],
+    "extra_core_date": [
+      "extra",
+      "core",
+      "level",
+      "date"
+    ],
+    "extra_core_labelled": [
+      "extra",
+      "core",
+      "level",
+      "labelled"
+    ],
+    "extra_core_split": [
+      "extra",
+      "core",
+      "level",
+      "split"
+    ],
+    "extra_core_log": [
+      "extra",
+      "core",
+      "log",
+      "cells"
+    ],
+    "boost_core_hour": [
+      "boost",
+      "core",
+      "level",
+      "hour"
+    ],
+    "boost_core_date": [
+      "boost",
+      "core",
+      "level",
+      "date"
+    ],
+    "boost_core_labelled": [
+      "boost",
+      "core",
+      "level",
+      "labelled"
+    ],
+    "boost_core_split": [
+      "boost",
+      "core",
+      "level",
+      "split"
+    ],
+    "boost_core_log": [
+      "boost",
+      "core",
+      "log",
+      "cells"
+    ],
+    "forest_met": [
+      "forest",
+      "met",
+      "level",
+      "cells"
+    ],
+    "kernel_met": [
+      "kernel",
+      "met",
+      "level",
+      "cells"
+    ],
+    "knn_met": [
+      "knn",
+      "met",
+      "level",
+      "cells"
+    ],
+    "huber_met": [
+      "huber",
+      "met",
+      "level",
+      "cells"
+    ],
+    "absolute_met": [
+      "absolute",
+      "met",
+      "level",
+      "cells"
+    ],
+    "poisson_met": [
+      "poisson",
+      "met",
+      "level",
+      "cells"
+    ],
+    "ridge_met_hour": [
+      "ridge",
+      "met",
+      "level",
+      "hour"
+    ],
+    "ridge_met_date": [
+      "ridge",
+      "met",
+      "level",
+      "date"
+    ],
+    "ridge_met_labelled": [
+      "ridge",
+      "met",
+      "level",
+      "labelled"
+    ],
+    "ridge_met_split": [
+      "ridge",
+      "met",
+      "level",
+      "split"
+    ],
+    "ridge_met_log": [
+      "ridge",
+      "met",
+      "log",
+      "cells"
+    ],
+    "extra_met_hour": [
+      "extra",
+      "met",
+      "level",
+      "hour"
+    ],
+    "extra_met_date": [
+      "extra",
+      "met",
+      "level",
+      "date"
+    ],
+    "extra_met_labelled": [
+      "extra",
+      "met",
+      "level",
+      "labelled"
+    ],
+    "extra_met_split": [
+      "extra",
+      "met",
+      "level",
+      "split"
+    ],
+    "extra_met_log": [
+      "extra",
+      "met",
+      "log",
+      "cells"
+    ],
+    "boost_met_hour": [
+      "boost",
+      "met",
+      "level",
+      "hour"
+    ],
+    "boost_met_date": [
+      "boost",
+      "met",
+      "level",
+      "date"
+    ],
+    "boost_met_labelled": [
+      "boost",
+      "met",
+      "level",
+      "labelled"
+    ],
+    "boost_met_split": [
+      "boost",
+      "met",
+      "level",
+      "split"
+    ],
+    "boost_met_log": [
+      "boost",
+      "met",
+      "log",
+      "cells"
+    ],
+    "forest_full": [
+      "forest",
+      "full",
+      "level",
+      "cells"
+    ],
+    "kernel_full": [
+      "kernel",
+      "full",
+      "level",
+      "cells"
+    ],
+    "knn_full": [
+      "knn",
+      "full",
+      "level",
+      "cells"
+    ],
+    "huber_full": [
+      "huber",
+      "full",
+      "level",
+      "cells"
+    ],
+    "absolute_full": [
+      "absolute",
+      "full",
+      "level",
+      "cells"
+    ],
+    "poisson_full": [
+      "poisson",
+      "full",
+      "level",
+      "cells"
+    ],
+    "ridge_full_hour": [
+      "ridge",
+      "full",
+      "level",
+      "hour"
+    ],
+    "ridge_full_date": [
+      "ridge",
+      "full",
+      "level",
+      "date"
+    ],
+    "ridge_full_labelled": [
+      "ridge",
+      "full",
+      "level",
+      "labelled"
+    ],
+    "ridge_full_split": [
+      "ridge",
+      "full",
+      "level",
+      "split"
+    ],
+    "ridge_full_log": [
+      "ridge",
+      "full",
+      "log",
+      "cells"
+    ],
+    "extra_full_hour": [
+      "extra",
+      "full",
+      "level",
+      "hour"
+    ],
+    "extra_full_date": [
+      "extra",
+      "full",
+      "level",
+      "date"
+    ],
+    "extra_full_labelled": [
+      "extra",
+      "full",
+      "level",
+      "labelled"
+    ],
+    "extra_full_split": [
+      "extra",
+      "full",
+      "level",
+      "split"
+    ],
+    "extra_full_log": [
+      "extra",
+      "full",
+      "log",
+      "cells"
+    ],
+    "boost_full_hour": [
+      "boost",
+      "full",
+      "level",
+      "hour"
+    ],
+    "boost_full_date": [
+      "boost",
+      "full",
+      "level",
+      "date"
+    ],
+    "boost_full_labelled": [
+      "boost",
+      "full",
+      "level",
+      "labelled"
+    ],
+    "boost_full_split": [
+      "boost",
+      "full",
+      "level",
+      "split"
+    ],
+    "boost_full_log": [
+      "boost",
+      "full",
+      "log",
+      "cells"
+    ]
+  },
+  "screen": [
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08"
+  ],
+  "later": [
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-12"
+  ],
+  "eligible": [
+    "2026-09-28",
+    "2026-09-29",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-12"
+  ],
+  "instructor_dates": [
+    "2026-09-30",
+    "2026-10-22",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-24",
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "excluded": "all November responses"
+}

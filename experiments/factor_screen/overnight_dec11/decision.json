@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "provided",
+    "method": "knn_met",
+    "passed": false,
+    "regimes": 4
+  },
+  {
+    "mode": "provided",
+    "method": "blend_median_four",
+    "passed": false,
+    "regimes": 4
+  },
+  {
+    "mode": "hidden",
+    "method": "extra_resilient_delta_logistic",
+    "passed": false,
+    "regimes": 4
+  },
+  {
+    "mode": "hidden",
+    "method": "extra_resilient_delta_trees",
+    "passed": false,
+    "regimes": 4
+  }
+]
