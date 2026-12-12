@@ -2,11 +2,13 @@
 
 Kevin Yamada · STA465 Spatial Data Analysis · Fall 2026
 
-[Read the seven-page report](report/AirBeam_Report.pdf) · [Download the writeup and runnable models](submission/AirBeam_submission.zip) · [Personal fitted model](models/personal.json) · [Campus fitted model](models/campus.json) · [Session results](results/sessions.csv)
+[Read the eight-page report](report/AirBeam_Report.pdf) · [Download the writeup and runnable models](submission/AirBeam_submission.zip) · [Personal fitted model](models/personal.json) · [Instructor predictions](submission/predictions.csv) · [Campus walk fits](models/campus_forward.json.gz) · [Session results](results/sessions.csv)
+
+The December 11 build covers all **15,937 instructor rows** across ten days. The [official target file](https://github.com/yovnajunglee/AirBeam-Fall2026/tree/e9c93a302c3824e2689cfe09589c63bcbbe64bdd/data) lacks the setting column. These provisional estimates use the missing-setting model and the Toronto civil clock. The ZIP includes the report, predictions, stored walk fits, personal model and offline scoring code.
 
 Nine personal sessions on October 5, 7 and 10 supplied 13,540 readings. The AirBeam and the time-matched Toronto Downtown station both averaged **4.44 µg/m³**. The largest session differences were on October 7, from **2.47 below** the station at midday to **2.89 above** it on the final trip.
 
-On **seven later sampling dates**, the campus model predicted setting-labelled cells with mean daily RMSE **2.92 µg/m³** and MAE **1.69 µg/m³**. The training mean had RMSE 3.64. Adding location to the station, time and setting model reduced RMSE by 0.13 on average. Its paired seven-day bootstrap interval included zero.
+On **seven later sampling dates**, the original campus baseline predicted setting-labelled cells with mean daily RMSE **2.92 µg/m³** and MAE **1.69 µg/m³**. The training mean had RMSE 3.64. Adding location to the station, time and setting model reduced RMSE by 0.13 on average. Its paired seven-day bootstrap interval included zero.
 
 The [December 1 outdoor station study](experiments/outdoor/README.md) compares regional PM2.5, weather and road proximity and includes the optional scorer for outdoor targets.
 
@@ -21,19 +23,24 @@ python -m pip install -r requirements.txt
 python run_project.py
 ```
 
-**Ctrl+Shift+B** runs the same build and verification task. The first build fetches the class repository. A pinned copy of the personal export, the station cache and clipped City layers are included in this private repository. Later builds can run offline once the class repository is present. Set `CHROME_BIN` only if the PDF renderer cannot locate Chrome, Chromium or Edge. The build regenerates the standalone HTML, PDF, figures, model coefficients and tables, then checks counts, weekly splits, reported errors and both prediction interfaces.
+**Ctrl+Shift+B** runs the same build and verification task. The first build fetches the class repository. A pinned copy of the personal export, the station cache and clipped City layers are included in this private repository. The first walk build also downloads and verifies the pinned test CSV. Subsequent builds can use the cached files offline. Set `CHROME_BIN` only if the PDF renderer cannot locate Chrome, Chromium or Edge. The build regenerates the standalone HTML, PDF, figures, model coefficients and tables, then checks counts, weekly splits, reported errors and both prediction interfaces.
 
-## Score the instructor’s target file
+## Score the instructor walks
+
+From the repository root or the extracted ZIP, use the instructor file for the ten released dates.
 
 ```sh
-python src/predict.py targets.csv predictions.csv
+python src/predict_walks.py test.csv replay.csv
 ```
 
-The scorer takes latitude, longitude, time and indoor/outdoor status. It keeps the original columns, IDs and row order. It fills a recognized empty PM2.5 column or appends `pm2_5_prediction`. Use `--column` for an instructor-specified output name. Offset-free timestamps default to Toronto time. Use `--timezone UTC` if the instructor identifies them as UTC. Explicit offsets always take precedence. Unknown settings are supported. Blank identifiers and leading zeros are preserved as strings.
+The scorer keeps the original unnamed ID, dates, timestamps, GPS strings, supplied setting and row order. It appends `pm2_5_prediction` in µg/m³. To apply new labels, use the revised CSV with this command. The original rows lack recorded settings. The scorer accepts indoor = 1, outdoor = 0, text labels and blanks. It ignores sensor and response columns. If the dates change, rebuild the cutoffs before scoring.
 
-The saved campus model uses the previous local clock-hour station label when available. The supplied cache covers September 26 through November 27, 2026. Add `--refresh-station` to fetch public hours for a different target period, or use the default offline fallback. For the personal model, pass `--model personal`. The course GitHub tree and visible Quercus materials had training data only on November 28. The files named *heldout* are evaluation on class data. Official scoring awaits instructor rows.
+Run `python experiments/factor_screen/build_walks.py` in the repository to recreate the pinned release. The locked local correction uses strictly earlier development dates, excluding all ten instructor dates and the seven reserved class dates. September 30 occurs in both files. The three fits use 2, 13 and 20 training dates. The previous completed hour at station 31130 was available for 14,374 rows. The other 1,563 use the offline spatial fallback. [Cutoffs](results/walk_coverage.csv) · [Replay checks](results/walk_audit.json) · [Validation with and without labels](results/walk_validation.csv)
+
+The personal model runs with `python src/predict.py personal_targets.csv estimates.csv --model personal`. The original full-sample campus regression remains available in the repository for the baseline analysis and illustrative maps.
 
 ## Sampling and alignment
+
 
 - The 256,727-row class source is pinned to [revision 34e94bcc](https://github.com/yovnajunglee/AirBeam-Fall2026/tree/34e94bccb4e63eb50567c7e613aaac7b532b0e11). The script hashes the original Git blob so Windows line endings do not affect the check. Both input SHA-256 digests are in [data_audit.json](results/data_audit.json).
 - Exactly 11,686 personal records matched the class timestamp in UTC, rounded GPS and PM2.5. The matches were converted once to Toronto time. Seven additional personal observations inside the convex hull of the class coordinates were included. The merged campus set contains 256,734 readings.
@@ -51,6 +58,6 @@ The saved campus model uses the previous local clock-hour station label when ava
 | [Validation summary](results/validation_summary.csv) / [fold-level errors](results/validation_folds.csv) | Daily, session, area and alternative-clock checks by setting |
 | [Held-out class predictions](results/campus_heldout_predictions.csv.gz) | Actuals and model predictions for the last seven class dates |
 | [Paired day bootstrap](results/paired_day_differences.json) / [residual variogram](results/residual_variogram.csv) | Uncertainty across days and distance dependence of residuals |
-| [Personal model](models/personal.json) / [campus model](models/campus.json) | Portable coefficients and embedded offline fallback for the scorer |
+| [Personal model](models/personal.json) / [walk model](models/campus_forward.json.gz) | Fitted coefficients and offline fallback for the released target dates |
 
 The published reference layers are small campus extracts of the [City Centreline](https://open.toronto.ca/dataset/toronto-centreline-tcl/) and [building outlines](https://open.toronto.ca/dataset/topographic-mapping-building-outlines/). The reference air data are from [Ontario station 31130](https://www.airqualityontario.com/history/station.php?stationid=31130). To intentionally refresh those sources use `python src/sources.py station` or `python src/sources.py map`. Source refresh is separate from reproduction of the submitted results.

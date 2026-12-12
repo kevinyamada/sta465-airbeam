@@ -31,7 +31,7 @@ def run():
     daily=co.groupby(co.time.dt.strftime("%Y-%m-%d")).se.mean().pow(.5)
     fs=folds[(folds.task=="campus_later_days")&(folds.subset=="labelled")&(folds.model==chosen)].set_index("fold").rmse
     assert np.allclose(daily,fs.loc[daily.index])
-    assert len(PdfReader(ROOT/"report/AirBeam_Report.pdf").pages)==7
+    assert len(PdfReader(ROOT/"report/AirBeam_Report.pdf").pages)==8
     with tempfile.TemporaryDirectory() as tmp:
         loc=Path(tmp);src=loc/"targets.csv";out=loc/"pred.csv"
         target=pd.DataFrame(dict(id=["007","003","010","004"],timestamp=["2026-10-07T17:00:00Z","2026-10-07 13:00:00","2027-03-01 12:00:00","2026-11-11 12:00:00"],

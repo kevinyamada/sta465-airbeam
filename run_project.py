@@ -19,7 +19,16 @@ if __name__=="__main__":
     from verify import run as verify
     from package_submission import run as package
     print("Starting AirBeam analysis",flush=True)
-    prepare();analyse();diagnose();figures();pdf(build());verify();package()
+    prepare()
+    analyse()
+    diagnose()
+    figures()
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT/"experiments/factor_screen/build_walks.py")],
+                   cwd=ROOT, check=True)
+    pdf(build())
+    verify()
+    package()
     save_json(WORK/"last_run.json",dict(completed_utc=datetime.now(timezone.utc).isoformat(),
              terminal=os.environ.get("TERM_PROGRAM",""),pid=os.getpid(),
              vscode_terminal=bool(os.environ.get("TERM_PROGRAM")=="vscode" or os.environ.get("VSCODE_SHELL_INTEGRATION")),

@@ -203,3 +203,22 @@ Both references reproduced the saved daily scores within 0.000000001 µg/m³. No
 ### Was a forecast of total surface PM2.5 available for campus?
 
 An operational forecast of total PM2.5 could capture pollution changes from sources other than wildfire smoke. Before opening any class PM outcomes, check whether NOAA's archived air-quality forecasts actually cover the Toronto campus. Use one fixed run initialized on the previous calendar day. Verify units, a valid campus grid value, and an archive publication timestamp earlier than the target. Count coverage across the same 37 outdoor hours. Proceed to design a model comparison only if at least 34 hours across six or more dates have verified forecasts. Campus coverage and historical availability still need verification. [NOAA operational air-quality guidance](https://www.weather.gov/sti/stimodeling_airquality_faq).
+
+## December 11 instructor release
+
+The instructor posted [15,937 target rows on ten dates](https://github.com/yovnajunglee/AirBeam-Fall2026/tree/e9c93a302c3824e2689cfe09589c63bcbbe64bdd/data). All rows have a unique identifier, time and coordinates. The release has no setting field. I used the established strict local reference, treating each missing setting as unknown. The separate indoor and outdoor columns in [the scenario table](walk_scenarios.csv) are conditional estimates indexed by zero-based source row. They do not imply observed settings. The single [prediction file](../../submission/predictions.csv) preserves the original unnamed ID, fields and row order.
+
+September 30 occurs in both course files. I removed that whole date from every final walk fit, including fits for later dates. Other instructor dates were already outside development. All seven reserved dates stay out. Three fits cover the ten walk dates using respectively 2, 13 and 20 strictly earlier development dates. The known personal clock corrections use time and rounded coordinates. No target matched an official training row on time and rounded GPS, including checks with the clock advanced by four or five hours. Unzoned times use Toronto civil time. The previous completed Toronto hour matched 14,374 rows. A fresh station check confirmed that November 27 still lacked 10 a.m., 11 a.m. and noon readings. The other 1,563 predictions use the pre-existing spatial fallback. [Per-date cutoffs](../../results/walk_coverage.csv) · [Release checks](../../results/walk_audit.json)
+
+A replay with September 30 excluded gave mean daily RMSE of 3.716 with settings masked and 3.183 with settings present, using the same 34,388 labelled October readings. Settings helped on six of seven dates. These are development checks with a new date exclusion. The baseline holdout numbers elsewhere in the project use a different model and sampling unit. The official prediction error is unknown. I kept both the correction and its settings policy fixed. [October errors](../../results/walk_validation.csv)
+
+Run these from the project root in VS Code after the normal project setup.
+
+```powershell
+python experiments/factor_screen/build_walks.py
+python src/report.py
+python src/package_submission.py
+python experiments/factor_screen/verify_walks.py
+```
+
+The last check can also request fresh Ontario tables with `--refresh-station`. It shuffles IDs, mixes indoor, outdoor and blank labels, inserts a decoy response and compares the extracted scorer with the original fitted predictions. The archive build also requires byte-identical replay on the released CSV. Once official labels arrive, check that the IDs, times, coordinates and date coverage match, then score the revised file with `python src/predict_walks.py updated_test.csv updated_predictions.csv`. The next question is how much the supplied settings change each walk’s estimate. A new date requires revisiting the training cutoffs.

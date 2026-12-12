@@ -1,0 +1,16 @@
+{
+  "target_commit": "e9c93a302c3824e2689cfe09589c63bcbbe64bdd",
+  "target_blob": "d92894375e92845ba2480773139e867c4bcb1a88",
+  "rows": 15937,
+  "target_dates": 10,
+  "excluded_overlap": [
+    "2026-09-30"
+  ],
+  "available_settings": 0,
+  "portable_max_delta": 7.105427357601002e-15,
+  "original_order_and_fields": true,
+  "mixed_setting_replay": true,
+  "ignored_decoy_response": true,
+  "station_covered": 14374,
+  "output_sha256": "f43f87f9a95b34671ddd35bbff67cca214acd47d305c4d1b34ce1b52d01982b6"
+}
