@@ -232,3 +232,25 @@ The December 11 predictions stay frozen. The unresolved issue is whether weather
 Screen October 5–8 in order on raw readings, both with and without setting. Use October 9, 10 and 12 for a second comparison after recording the shortlist. Each is a previously studied discovery date. The classification models predict a missing setting from earlier training cells. They combine indoor and outdoor estimates probabilistically. For labelled inputs, compare direct predictions and equal-weight blends with the frozen local correction. Test absolute PM, departures from background, log response, separate setting fits, equal hour or day weights, non-linear weather effects, calendar, sunlight, gas, road, food, traffic and building predictors. The detailed configuration list is saved in plan.json.
 
 Select at most two methods per setting policy by mean daily RMSE after requiring lower daily and pooled RMSE than the reference and a favourable daily difference under each single-date omission. If none pass, track one exploratory leader that cannot qualify. For the three later dates, repeat ordinary forecasts, withhold two extra days, remove all Downtown history from the target features, and exclude the 400 m east–west coordinate band of each target plus a 100 m buffer on both sides. The last test refits on each remaining area. A shortlist entry must improve both errors on every regime and survive each single-date omission on the ordinary later dates. Extra component models are diagnostics only. Treat a pass as a reason to investigate transfer on fresh dates. Save incomplete fits and negative results, with no automatic replacement of the project predictions.
+
+## December 12 decision and setting sensitivity
+
+Keep the December 11 fits and provisional estimates. The [overnight comparison](overnight_dec11/decision.json) completed all 129 configurations without a fit failure. None of the four shortlisted alternatives met the decision rule. With supplied labels the local reference had a mean daily RMSE of 2.546 on the three later October discovery dates under ordinary conditions. The shortlisted blend scored 3.483 and the nearest-neighbour model scored 9.151. These are [development results](overnight_dec11/later.csv), with no estimate of the instructor score.
+
+The [course file](https://github.com/yovnajunglee/AirBeam-Fall2026/tree/e9c93a302c3824e2689cfe09589c63bcbbe64bdd/data) was unchanged. I compared the same 15,937 rows under each setting using only frozen models. Indoor and outdoor estimates differ by 3.07 µg/m³ on average in absolute value. November 17 has the largest mean separation at 7.97. The unknown-setting regression puts 12,124 estimates outside the interval between the two setting-specific estimates. Unlabelled training records may represent a different population. Neither the gap nor the position of the unknown estimate measures prediction error. The fresh November 27 public station table still lacks three required hours affecting 1,563 rows.
+
+One exploratory finding for any rows left unlabelled is that a probability-weighted average of the two local estimates (local_logistic) reduced ordinary mean daily RMSE from 3.379 to 2.555 on the three later October dates. This diagnostic was outside the locked shortlist and was noticed after the comparison. It needs genuinely new labelled dates for validation. Do not promote it based on these dates, on the November comparisons or on the reserved dates.
+
+[Setting sensitivity by date](walk_setting_sensitivity.csv) gives the absolute difference between indoor and outdoor estimates. The maximum shift is the larger absolute change from the unknown prediction for each row, averaged within a group. Rows marked all overlap with the availability breakdown. Run from the repository root in the VS Code terminal.
+
+```powershell
+python experiments/factor_screen/setting_sensitivity.py --refresh-gap
+```
+
+After a setting update, use the following command with the revised course CSV. It accepts reordered IDs, checks the time and coordinates for each ID and compares every prediction to the saved scenarios. The mixed-setting replay and four negative tests passed. This writes a new private CSV, leaving the existing package alone.
+
+```powershell
+python experiments/factor_screen/setting_sensitivity.py --revision data/private/revised_test.csv
+```
+
+Before packaging, confirm the course coding for indoor and outdoor, review remaining unknown settings, update page 7 and its walk table, then rebuild the archive and verify the revised row order and predictions. A new target or changed coordinate requires a separate review.
