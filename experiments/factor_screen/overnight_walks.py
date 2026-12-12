@@ -19,7 +19,7 @@ from candidate import history as regional_history
 from model import read_station, xy
 from predictors import (CLOCK, MAP, PM, INTER, LAGS, WEATHER, WEATHER_LAGS,
                         make_features, environmental_table)
-from strict_data import INPUTS, ROOT, cells, load_official
+from strict_data import INPUTS, ROOT, cells, load_official, station_inputs
 from strict_forward import forecast
 from study import local_features, vending_corridor
 from factors import building_fraction
