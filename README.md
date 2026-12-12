@@ -4,7 +4,7 @@ Kevin Yamada · STA465 Spatial Data Analysis · Fall 2026
 
 [Read the eight-page report](report/AirBeam_Report.pdf) · [Download the writeup and runnable models](submission/AirBeam_submission.zip) · [Personal fitted model](models/personal.json) · [Instructor predictions](submission/predictions.csv) · [Campus walk fits](models/campus_forward.json.gz) · [Session results](results/sessions.csv)
 
-The December 11 build covers all **15,937 instructor rows** across ten days. The [official target file](https://github.com/yovnajunglee/AirBeam-Fall2026/tree/e9c93a302c3824e2689cfe09589c63bcbbe64bdd/data) lacks the setting column. These provisional estimates use the missing-setting model and the Toronto civil clock. The ZIP includes the report, predictions, stored walk fits, personal model and offline scoring code.
+The December 12 report covers all **15,937 instructor rows** across ten days. The [official target file](https://github.com/yovnajunglee/AirBeam-Fall2026/tree/e9c93a302c3824e2689cfe09589c63bcbbe64bdd/data) lacks the setting column. These provisional estimates use the missing-setting model and the Toronto civil clock. The ZIP includes the report, predictions, stored walk fits, personal model, offline scoring code and a personal reading table with setting provenance and no exact coordinates. The [December 12 checks](experiments/factor_screen/README.md#december-12-decision-and-setting-sensitivity) cover the four shortlisted alternatives and the procedure for revised labels.
 
 Nine personal sessions on October 5, 7 and 10 supplied 13,540 readings. The AirBeam and the time-matched Toronto Downtown station both averaged **4.44 µg/m³**. The largest session differences were on October 7, from **2.47 below** the station at midday to **2.89 above** it on the final trip.
 
@@ -61,3 +61,17 @@ The personal model runs with `python src/predict.py personal_targets.csv estimat
 | [Personal model](models/personal.json) / [walk model](models/campus_forward.json.gz) | Fitted coefficients and offline fallback for the released target dates |
 
 The published reference layers are small campus extracts of the [City Centreline](https://open.toronto.ca/dataset/toronto-centreline-tcl/) and [building outlines](https://open.toronto.ca/dataset/topographic-mapping-building-outlines/). The reference air data are from [Ontario station 31130](https://www.airqualityontario.com/history/station.php?stationid=31130). To intentionally refresh those sources use `python src/sources.py station` or `python src/sources.py map`. Source refresh is separate from reproduction of the submitted results.
+
+## Assignment review
+
+| Requirement | Evidence |
+| --- | --- |
+| Explain where and why I sampled | Pages 1–2 compare the nine session aims and show the routes in a common map extent. |
+| Record setting and describe potential sources | Pages 3–4 cover two peaks, repeated routes and arterial proximity. The archive includes the setting and its provenance on each personal reading. No indoor interval or time-stamped source observation was confirmed. |
+| Compare personal exposure with the downtown monitor | Pages 1, 3 and 4 distinguish clock-hour matching for description from the previous completed hour for prediction. |
+| Predict another trip | Page 4 reports whole-session and whole-date checks. The archive includes the personal spatial model. |
+| Combine class and personal data | Page 5 describes the initial merge and coverage. Page 7 describes the stricter timestamp and GPS matching for the walk fits. |
+| Evaluate a spatial model | Page 6 compares baseline models on held-out dates and geographic areas. Pages 7–8 state how the individual walk estimates differ from that baseline. |
+| Supply model, writeup and predictions | The private ZIP contains the report, runnable scorers, frozen fits, station cache and 15,937 provisional predictions. No instructor outcomes are required. |
+
+The current archive uses the December 11 release. If the course adds settings, verify the revised metadata against the stored IDs and update the report, predictions, package instructions and replay checks together. No coursework has been submitted.

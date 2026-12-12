@@ -53,3 +53,7 @@ def run():
         except ValueError:pass
         else:raise AssertionError("Invalid setting was accepted")
     print("Verified source counts, merged labels, held-out days, reported scores, PDF and both scoring interfaces.",flush=True)
+
+
+if __name__ == "__main__":
+    run()

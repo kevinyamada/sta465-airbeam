@@ -62,6 +62,11 @@ def routes(p,s,paths):
         ax.scatter(*xy(m.lon,m.lat),c=m.pm,cmap=CM,norm=norm,s=8,edgecolors="none",zorder=2)
         ax.scatter(*xy(g.lon.iloc[0],g.lat.iloc[0]),s=21,facecolors="none",edgecolors="#173e53",linewidths=1.2,zorder=4)
         ax.scatter(*xy(g.lon.iloc[-1],g.lat.iloc[-1]),s=18,marker="x",c="#173e53",lw=1,zorder=4)
+        if r.session in ("S1","S7"):
+            peak=g.loc[g.pm.idxmax()]
+            ax.annotate("Peak",xy(peak.lon,peak.lat),xytext=(-24,-22),textcoords="offset points",
+                        fontsize=7,color=INK,ha="center",arrowprops=dict(arrowstyle="->",lw=.8,color=INK),
+                        bbox=dict(facecolor="white",alpha=.95,edgecolor="none",pad=1))
         if r.session in ("S8","S9"):
             stop=g.iloc[-1] if r.session=="S8" else g.iloc[0]
             ax.annotate("Robarts stop",xy(stop.lon,stop.lat),xytext=(-10,-12),textcoords="offset points",
@@ -124,13 +129,30 @@ def campus_maps(c,paths):
 def held_errors():
     d=pd.read_csv(RES/"validation_folds.csv")
     d=d[(d.task=="campus_later_days")&(d.subset=="labelled")]
-    fig,ax=plt.subplots(figsize=(8.0,2.4),layout="constrained")
-    dates=sorted(d.fold.unique());i=np.arange(len(dates))
-    for spec,color,marker,label,off in [("mean","#8799a4","s","Training mean",-.15),("station_context",GOLD,"D","Station + time + setting",0),("station_spatial",TEAL,"o","Station + time + setting + location",.15)]:
+    fig,(ax,var)=plt.subplots(1,2,figsize=(8.4,2.65),layout="constrained",width_ratios=[1.45,1])
+    dates=sorted(d.fold.unique())
+    i=np.arange(len(dates))
+    for spec,color,marker,label,off in [("mean","#768b99","s","Mean",-.19),
+            ("station_context",GOLD,"D","Station + time + setting",0),
+            ("station_spatial",TEAL,"o","Add location",.19)]:
         vals=d[d.model==spec].set_index("fold").loc[dates,"rmse"]
-        ax.scatter(i+off,vals,color=color,marker=marker,s=31,label=label,zorder=3)
-    ax.set_xticks(i,["Nov "+str(int(v[-2:])) for v in dates]);ax.set_ylim(bottom=0);ax.set_ylabel("RMSE (µg/m³)")
-    ax.grid(axis="y",alpha=.23);ax.legend(loc="best",ncol=1,frameon=False,fontsize=7)
+        ax.scatter(i+off,vals,color=color,marker=marker,s=29,label=label,zorder=3)
+    ax.set_title("A   Error by date",loc="left",fontweight="bold",fontsize=9,pad=8)
+    ax.set_xticks(i,[str(int(v[-2:])) for v in dates])
+    ax.set_ylim(bottom=0)
+    ax.set_xlabel("November 2026")
+    ax.set_ylabel("RMSE (µg/m³)")
+    ax.grid(axis="y",alpha=.22)
+    ax.legend(loc="lower left",fontsize=7.4,frameon=False,handletextpad=.35)
+    v=pd.read_csv(RES/"residual_variogram.csv")
+    mid=(v.from_m+v.to_m)/2
+    var.hlines(v.semivariance,v.from_m,v.to_m,color="#84b4b0",lw=2)
+    var.scatter(mid,v.semivariance,color=TEAL,s=28,zorder=3)
+    var.set_title("B   Residual semivariance",loc="left",fontweight="bold",fontsize=9,pad=8)
+    var.set(xlim=(0,1000),ylim=(0,12),xticks=[0,250,500,750,1000],yticks=[0,3,6,9,12])
+    var.set_xlabel("Distance between cells (m)")
+    var.set_ylabel("Semivariance (µg/m³)²")
+    var.grid(axis="y",alpha=.22)
     finish(fig,"held_days")
 
 
