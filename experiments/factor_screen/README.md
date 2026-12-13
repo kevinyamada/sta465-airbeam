@@ -254,3 +254,7 @@ python experiments/factor_screen/setting_sensitivity.py --revision data/private/
 ```
 
 Before packaging, confirm the course coding for indoor and outdoor, review remaining unknown settings, update page 7 and its walk table, then rebuild the archive and verify the revised row order and predictions. A new target or changed coordinate requires a separate review.
+
+## December 12 missing-setting check
+
+See the [paired October results and coverage](setting_bounds/README.md) for the forecast bound, raw error summaries and comparison within 100 m in the same hour of day. The private walk predictions remain unchanged.

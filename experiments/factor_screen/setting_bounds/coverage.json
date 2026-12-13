@@ -1,0 +1,9 @@
+{
+  "radius_m": 100,
+  "same_local_hour": true,
+  "class_rows": 9504,
+  "target_rows": 9830,
+  "total_target_rows": 15937,
+  "total_class_rows": 34388,
+  "no_overlap_with_reserved_or_instructor_dates": true
+}
